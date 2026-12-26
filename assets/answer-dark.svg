@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 557" role="img" aria-labelledby="t d">
+<title id="t">How do I check and evaluate RAG answers?</title>
+<desc id="d">[1] langchain-rag-example: Core RAG in LangChain: hybrid search, answers with citations, refusal when evidence is missing, and evaluation. [2] langgraph-rag-example: Agentic RAG in LangGraph that routes queries, rewrites weak searches and checks its own answer for hallucination. [3] production-rag-example: Production RAG with two-stage reranking, answer evaluation, latency tracing, and guardrails against prompt injection and PII leaks.</desc>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:19px;fill:#eef1f5}
+.q{font-family:Georgia,"Times New Roman","DejaVu Serif",serif;font-size:38px}
+.r{font-weight:700} .n,.s,.f{fill:#97a3b2} .f{font-size:17px}
+.h{fill:#14181f}
+.m{fill:#f2d43d;transform-box:fill-box;transform-origin:left;animation:sweep .35s ease-out backwards}
+@keyframes sweep{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.m{animation:none}}
+</style>
+<text x="0" y="28" class="f">You asked AJackTi</text>
+<text x="0" y="82" class="q">How do I check and evaluate RAG answers?</text>
+<path d="M0 116H840" stroke="#39424e" stroke-width="2"/>
+<text x="0" y="168" class="n">[1]</text><text x="64" y="168" class="r">langchain-rag-example</text><text x="840" y="168" class="s" text-anchor="end">3.79</text>
+<text x="64.0" y="197" textLength="45.6" lengthAdjust="spacingAndGlyphs" class="p">Core</text>
+<rect x="117.0" y="177" width="42.2" height="27" rx="3" class="m" style="animation-delay:0.30s"/>
+<text x="121.0" y="197" textLength="34.2" lengthAdjust="spacingAndGlyphs" class="p h">RAG</text>
+<text x="166.6" y="197" textLength="22.8" lengthAdjust="spacingAndGlyphs" class="p">in</text>
+<text x="200.8" y="197" textLength="102.6" lengthAdjust="spacingAndGlyphs" class="p">LangChain</text>
+<text x="303.4" y="197" textLength="11.4" lengthAdjust="spacingAndGlyphs" class="p">:</text>
+<text x="326.2" y="197" textLength="68.4" lengthAdjust="spacingAndGlyphs" class="p">hybrid</text>
+<text x="406.0" y="197" textLength="68.4" lengthAdjust="spacingAndGlyphs" class="p">search</text>
+<text x="474.4" y="197" textLength="11.4" lengthAdjust="spacingAndGlyphs" class="p">,</text>
+<rect x="493.2" y="177" width="87.8" height="27" rx="3" class="m" style="animation-delay:0.55s"/>
+<text x="497.2" y="197" textLength="79.8" lengthAdjust="spacingAndGlyphs" class="p h">answers</text>
+<text x="588.4" y="197" textLength="45.6" lengthAdjust="spacingAndGlyphs" class="p">with</text>
+<text x="645.4" y="197" textLength="102.6" lengthAdjust="spacingAndGlyphs" class="p">citations</text>
+<text x="748.0" y="197" textLength="11.4" lengthAdjust="spacingAndGlyphs" class="p">,</text>
+<text x="64.0" y="226" textLength="79.8" lengthAdjust="spacingAndGlyphs" class="p">refusal</text>
+<text x="155.2" y="226" textLength="45.6" lengthAdjust="spacingAndGlyphs" class="p">when</text>
+<text x="212.2" y="226" textLength="91.2" lengthAdjust="spacingAndGlyphs" class="p">evidence</text>
+<text x="314.8" y="226" textLength="22.8" lengthAdjust="spacingAndGlyphs" class="p">is</text>
+<text x="349.0" y="226" textLength="79.8" lengthAdjust="spacingAndGlyphs" class="p">missing</text>
+<text x="428.8" y="226" textLength="11.4" lengthAdjust="spacingAndGlyphs" class="p">,</text>
+<text x="451.6" y="226" textLength="34.2" lengthAdjust="spacingAndGlyphs" class="p">and</text>
+<rect x="493.2" y="206" width="122.0" height="27" rx="3" class="m" style="animation-delay:0.80s"/>
+<text x="497.2" y="226" textLength="114.0" lengthAdjust="spacingAndGlyphs" class="p h">evaluation</text>
+<text x="611.2" y="226" textLength="11.4" lengthAdjust="spacingAndGlyphs" class="p">.</text>
+<text x="0" y="276" class="n">[2]</text><text x="64" y="276" class="r">langgraph-rag-example</text><text x="840" y="276" class="s" text-anchor="end">3.68</text>
+<text x="64.0" y="305" textLength="79.8" lengthAdjust="spacingAndGlyphs" class="p">Agentic</text>
+<rect x="151.2" y="285" width="42.2" height="27" rx="3" class="m" style="animation-delay:1.05s"/>
+<text x="155.2" y="305" textLength="34.2" lengthAdjust="spacingAndGlyphs" class="p h">RAG</text>
+<text x="200.8" y="305" textLength="22.8" lengthAdjust="spacingAndGlyphs" class="p">in</text>
+<text x="235.0" y="305" textLength="102.6" lengthAdjust="spacingAndGlyphs" class="p">LangGraph</text>
+<text x="349.0" y="305" textLength="45.6" lengthAdjust="spacingAndGlyphs" class="p">that</text>
+<text x="406.0" y="305" textLength="68.4" lengthAdjust="spacingAndGlyphs" class="p">routes</text>
+<text x="485.8" y="305" textLength="79.8" lengthAdjust="spacingAndGlyphs" class="p">queries</text>
+<text x="565.6" y="305" textLength="11.4" lengthAdjust="spacingAndGlyphs" class="p">,</text>
+<text x="588.4" y="305" textLength="91.2" lengthAdjust="spacingAndGlyphs" class="p">rewrites</text>
+<text x="691.0" y="305" textLength="45.6" lengthAdjust="spacingAndGlyphs" class="p">weak</text>
+<text x="64.0" y="334" textLength="91.2" lengthAdjust="spacingAndGlyphs" class="p">searches</text>
+<text x="166.6" y="334" textLength="34.2" lengthAdjust="spacingAndGlyphs" class="p">and</text>
+<rect x="208.2" y="314" width="76.4" height="27" rx="3" class="m" style="animation-delay:1.30s"/>
+<text x="212.2" y="334" textLength="68.4" lengthAdjust="spacingAndGlyphs" class="p h">checks</text>
+<text x="292.0" y="334" textLength="34.2" lengthAdjust="spacingAndGlyphs" class="p">its</text>
+<text x="337.6" y="334" textLength="34.2" lengthAdjust="spacingAndGlyphs" class="p">own</text>
+<rect x="379.2" y="314" width="76.4" height="27" rx="3" class="m" style="animation-delay:1.55s"/>
+<text x="383.2" y="334" textLength="68.4" lengthAdjust="spacingAndGlyphs" class="p h">answer</text>
+<text x="463.0" y="334" textLength="34.2" lengthAdjust="spacingAndGlyphs" class="p">for</text>
+<text x="508.6" y="334" textLength="148.2" lengthAdjust="spacingAndGlyphs" class="p">hallucination</text>
+<text x="656.8" y="334" textLength="11.4" lengthAdjust="spacingAndGlyphs" class="p">.</text>
+<text x="0" y="384" class="n">[3]</text><text x="64" y="384" class="r">production-rag-example</text><text x="840" y="384" class="s" text-anchor="end">3.37</text>
+<text x="64.0" y="413" textLength="114.0" lengthAdjust="spacingAndGlyphs" class="p">Production</text>
+<rect x="185.4" y="393" width="42.2" height="27" rx="3" class="m" style="animation-delay:1.80s"/>
+<text x="189.4" y="413" textLength="34.2" lengthAdjust="spacingAndGlyphs" class="p h">RAG</text>
+<text x="235.0" y="413" textLength="45.6" lengthAdjust="spacingAndGlyphs" class="p">with</text>
+<text x="292.0" y="413" textLength="34.2" lengthAdjust="spacingAndGlyphs" class="p">two</text>
+<text x="326.2" y="413" textLength="11.4" lengthAdjust="spacingAndGlyphs" class="p">-</text>
+<text x="337.6" y="413" textLength="57.0" lengthAdjust="spacingAndGlyphs" class="p">stage</text>
+<text x="406.0" y="413" textLength="102.6" lengthAdjust="spacingAndGlyphs" class="p">reranking</text>
+<text x="508.6" y="413" textLength="11.4" lengthAdjust="spacingAndGlyphs" class="p">,</text>
+<rect x="527.4" y="393" width="76.4" height="27" rx="3" class="m" style="animation-delay:2.05s"/>
+<text x="531.4" y="413" textLength="68.4" lengthAdjust="spacingAndGlyphs" class="p h">answer</text>
+<rect x="607.2" y="393" width="122.0" height="27" rx="3" class="m" style="animation-delay:2.30s"/>
+<text x="611.2" y="413" textLength="114.0" lengthAdjust="spacingAndGlyphs" class="p h">evaluation</text>
+<text x="725.2" y="413" textLength="11.4" lengthAdjust="spacingAndGlyphs" class="p">,</text>
+<text x="64.0" y="442" textLength="79.8" lengthAdjust="spacingAndGlyphs" class="p">latency</text>
+<text x="155.2" y="442" textLength="79.8" lengthAdjust="spacingAndGlyphs" class="p">tracing</text>
+<text x="235.0" y="442" textLength="11.4" lengthAdjust="spacingAndGlyphs" class="p">,</text>
+<text x="257.8" y="442" textLength="34.2" lengthAdjust="spacingAndGlyphs" class="p">and</text>
+<text x="303.4" y="442" textLength="114.0" lengthAdjust="spacingAndGlyphs" class="p">guardrails</text>
+<text x="428.8" y="442" textLength="79.8" lengthAdjust="spacingAndGlyphs" class="p">against</text>
+<text x="520.0" y="442" textLength="68.4" lengthAdjust="spacingAndGlyphs" class="p">prompt</text>
+<text x="599.8" y="442" textLength="102.6" lengthAdjust="spacingAndGlyphs" class="p">injection</text>
+<text x="713.8" y="442" textLength="34.2" lengthAdjust="spacingAndGlyphs" class="p">and</text>
+<text x="759.4" y="442" textLength="34.2" lengthAdjust="spacingAndGlyphs" class="p">PII</text>
+<text x="64.0" y="471" textLength="57.0" lengthAdjust="spacingAndGlyphs" class="p">leaks</text>
+<text x="121.0" y="471" textLength="11.4" lengthAdjust="spacingAndGlyphs" class="p">.</text>
+<path d="M0 505H840" stroke="#39424e" stroke-width="2"/>
+<text x="0" y="539" class="f">3 of 14 sources kept. Scores are BM25, computed by ask.py.</text>
+</svg>
