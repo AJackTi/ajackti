@@ -1,67 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 508" role="img" aria-labelledby="t">
-<title id="t">Commits by language and year. Go: 2021 10, 2022 21, 2023 215, 2024 21, 2025 22, 2026 46; Rust: 2023 216, 2024 2, 2025 4, 2026 13; Python: 2017 66, 2018 30, 2019 1, 2022 6, 2023 223, 2024 6, 2025 2, 2026 58; TypeScript: 2020 12, 2021 8, 2024 40, 2025 25, 2026 8; JavaScript: 2017 33, 2019 81, 2020 1, 2021 38, 2022 25, 2023 20, 2024 22; Solidity: 2021 2, 2022 8, 2024 33; C#: 2018 27, 2020 21</title>
-<style>
-text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#eef1f5} .b{font-weight:700} .s{fill:#97a3b2} .k{fill:#14181f;font-weight:700}
-.sweep{transform-box:fill-box;transform-origin:left;animation:sweep .5s ease-out backwards}
-@keyframes sweep{from{transform:scaleX(0)}}
-
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-<text x="0" y="30" class="b" font-size="30">Commits by language</text>
-<text x="178" y="78" class="s" font-size="20" text-anchor="middle">2017</text>
-<text x="240" y="78" class="s" font-size="20" text-anchor="middle">2018</text>
-<text x="302" y="78" class="s" font-size="20" text-anchor="middle">2019</text>
-<text x="364" y="78" class="s" font-size="20" text-anchor="middle">2020</text>
-<text x="426" y="78" class="s" font-size="20" text-anchor="middle">2021</text>
-<text x="488" y="78" class="s" font-size="20" text-anchor="middle">2022</text>
-<text x="550" y="78" class="s" font-size="20" text-anchor="middle">2023</text>
-<text x="612" y="78" class="s" font-size="20" text-anchor="middle">2024</text>
-<text x="674" y="78" class="s" font-size="20" text-anchor="middle">2025</text>
-<text x="736" y="78" class="s" font-size="20" text-anchor="middle">2026</text>
-<path d="M152 116H736" stroke="#39424e"/><text x="0" y="124" class="b" font-size="23">Go</text>
-<circle cx="426" cy="116" r="5.5" fill="#97a3b2"/>
-<circle cx="488" cy="116" r="8.0" fill="#97a3b2"/>
-<circle cx="550" cy="116" r="25.5" fill="#97a3b2"/>
-<circle cx="612" cy="116" r="8.0" fill="#97a3b2"/>
-<circle cx="674" cy="116" r="8.2" fill="#97a3b2"/>
-<circle cx="736" cy="116" r="11.8" fill="#f2d43d" stroke="#eef1f5" stroke-width="2"/>
-<text x="772" y="124" class="b" font-size="23">46</text>
-<path d="M152 172H736" stroke="#39424e"/><text x="0" y="180" class="b" font-size="23">Rust</text>
-<circle cx="550" cy="172" r="25.6" fill="#97a3b2"/>
-<circle cx="612" cy="172" r="4.0" fill="#97a3b2"/>
-<circle cx="674" cy="172" r="4.0" fill="#97a3b2"/>
-<circle cx="736" cy="172" r="6.3" fill="#f2d43d" stroke="#eef1f5" stroke-width="2"/>
-<text x="772" y="180" class="b" font-size="23">13</text>
-<path d="M152 228H736" stroke="#39424e"/><text x="0" y="236" class="b" font-size="23">Python</text>
-<circle cx="178" cy="228" r="14.1" fill="#97a3b2"/>
-<circle cx="240" cy="228" r="9.5" fill="#97a3b2"/>
-<circle cx="302" cy="228" r="4.0" fill="#97a3b2"/>
-<circle cx="488" cy="228" r="4.3" fill="#97a3b2"/>
-<circle cx="550" cy="228" r="26.0" fill="#97a3b2"/>
-<circle cx="612" cy="228" r="4.3" fill="#97a3b2"/>
-<circle cx="674" cy="228" r="4.0" fill="#97a3b2"/>
-<circle cx="736" cy="228" r="13.3" fill="#f2d43d" stroke="#eef1f5" stroke-width="2"/>
-<text x="772" y="236" class="b" font-size="23">58</text>
-<path d="M152 284H736" stroke="#39424e"/><text x="0" y="292" class="b" font-size="23">TypeScript</text>
-<circle cx="364" cy="284" r="6.0" fill="#97a3b2"/>
-<circle cx="426" cy="284" r="4.9" fill="#97a3b2"/>
-<circle cx="612" cy="284" r="11.0" fill="#97a3b2"/>
-<circle cx="674" cy="284" r="8.7" fill="#97a3b2"/>
-<circle cx="736" cy="284" r="4.9" fill="#f2d43d" stroke="#eef1f5" stroke-width="2"/>
-<text x="772" y="292" class="b" font-size="23">8</text>
-<path d="M152 340H736" stroke="#39424e"/><text x="0" y="348" class="b" font-size="23">JavaScript</text>
-<circle cx="178" cy="340" r="10.0" fill="#97a3b2"/>
-<circle cx="302" cy="340" r="15.7" fill="#97a3b2"/>
-<circle cx="364" cy="340" r="4.0" fill="#97a3b2"/>
-<circle cx="426" cy="340" r="10.7" fill="#97a3b2"/>
-<circle cx="488" cy="340" r="8.7" fill="#97a3b2"/>
-<circle cx="550" cy="340" r="7.8" fill="#97a3b2"/>
-<circle cx="612" cy="340" r="8.2" fill="#97a3b2"/>
-<path d="M152 396H736" stroke="#39424e"/><text x="0" y="404" class="b" font-size="23">Solidity</text>
-<circle cx="426" cy="396" r="4.0" fill="#97a3b2"/>
-<circle cx="488" cy="396" r="4.9" fill="#97a3b2"/>
-<circle cx="612" cy="396" r="10.0" fill="#97a3b2"/>
-<path d="M152 452H736" stroke="#39424e"/><text x="0" y="460" class="b" font-size="23">C#</text>
-<circle cx="240" cy="452" r="9.0" fill="#97a3b2"/>
-<circle cx="364" cy="452" r="8.0" fill="#97a3b2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="172" viewBox="0 0 410 172" role="img" aria-labelledby="t">
+<title id="t">Commits by language: Python 392, Go 335, Rust 235, JavaScript 220, TypeScript 93</title>
+<style>text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#f0f6fc} .b{font-weight:600} .s{fill:#9198a1} .k{fill:#14181f;font-weight:700}</style>
+<rect x=".5" y=".5" width="409" height="171" rx="6" fill="none" stroke="#3d444d"/>
+<text x="16" y="28" class="b" font-size="14">Commits by language</text>
+<text x="16" y="56" font-size="13">Python</text><path d="M108 46h216.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-216.0z" fill="#9198a1"/><text x="336.0" y="56" class="s" font-size="13">392</text>
+<text x="16" y="80" font-size="13">Go</text><path d="M108 70h184.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-184.0z" fill="#9198a1"/><text x="304.0" y="80" class="s" font-size="13">335</text>
+<text x="16" y="104" font-size="13">Rust</text><path d="M108 94h127.9a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-127.9z" fill="#9198a1"/><text x="247.9" y="104" class="s" font-size="13">235</text>
+<text x="16" y="128" font-size="13">JavaScript</text><path d="M108 118h119.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-119.5z" fill="#9198a1"/><text x="239.5" y="128" class="s" font-size="13">220</text>
+<text x="16" y="152" font-size="13">TypeScript</text><path d="M108 142h48.2a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-48.2z" fill="#9198a1"/><text x="168.2" y="152" class="s" font-size="13">93</text>
 </svg>

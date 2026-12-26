@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="410" height="172" viewBox="0 0 410 172" role="img" aria-labelledby="t">
+<title id="t">Commits by year: 2017 99, 2018 57, 2019 82, 2020 34, 2021 58, 2022 60, 2023 674, 2024 124, 2025 53, 2026 125</title>
+<style>text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1f2328} .b{font-weight:600} .s{fill:#59636e} .k{fill:#1c2430;font-weight:700}</style>
+<rect x=".5" y=".5" width="409" height="171" rx="6" fill="none" stroke="#d1d9e0"/>
+<text x="16" y="28" class="b" font-size="14">Commits by year</text>
+<path d="M16 144H394" stroke="#d1d9e0"/>
+<path d="M24 144V131.7a4 4 0 0 1 4 -4h14a4 4 0 0 1 4 4V144z" fill="#59636e"/><text x="35" y="122.7" class="s" font-size="12" text-anchor="middle">99</text><text x="35" y="161" class="s" font-size="12" text-anchor="middle">2017</text>
+<path d="M62 144V136.9a4 4 0 0 1 4 -4h14a4 4 0 0 1 4 4V144z" fill="#59636e"/><text x="73" y="127.9" class="s" font-size="12" text-anchor="middle">57</text><text x="73" y="161" class="s" font-size="12" text-anchor="middle">2018</text>
+<path d="M100 144V133.8a4 4 0 0 1 4 -4h14a4 4 0 0 1 4 4V144z" fill="#59636e"/><text x="111" y="124.8" class="s" font-size="12" text-anchor="middle">82</text><text x="111" y="161" class="s" font-size="12" text-anchor="middle">2019</text>
+<path d="M138 144V139.8a4 4 0 0 1 4 -4h14a4 4 0 0 1 4 4V144z" fill="#59636e"/><text x="149" y="130.8" class="s" font-size="12" text-anchor="middle">34</text><text x="149" y="161" class="s" font-size="12" text-anchor="middle">2020</text>
+<path d="M176 144V136.8a4 4 0 0 1 4 -4h14a4 4 0 0 1 4 4V144z" fill="#59636e"/><text x="187" y="127.8" class="s" font-size="12" text-anchor="middle">58</text><text x="187" y="161" class="s" font-size="12" text-anchor="middle">2021</text>
+<path d="M214 144V136.5a4 4 0 0 1 4 -4h14a4 4 0 0 1 4 4V144z" fill="#59636e"/><text x="225" y="127.5" class="s" font-size="12" text-anchor="middle">60</text><text x="225" y="161" class="s" font-size="12" text-anchor="middle">2022</text>
+<path d="M252 144V60.0a4 4 0 0 1 4 -4h14a4 4 0 0 1 4 4V144z" fill="#59636e"/><text x="263" y="51.0" class="s" font-size="12" text-anchor="middle">674</text><text x="263" y="161" class="s" font-size="12" text-anchor="middle">2023</text>
+<path d="M290 144V128.5a4 4 0 0 1 4 -4h14a4 4 0 0 1 4 4V144z" fill="#59636e"/><text x="301" y="119.5" class="s" font-size="12" text-anchor="middle">124</text><text x="301" y="161" class="s" font-size="12" text-anchor="middle">2024</text>
+<path d="M328 144V137.4a4 4 0 0 1 4 -4h14a4 4 0 0 1 4 4V144z" fill="#59636e"/><text x="339" y="128.4" class="s" font-size="12" text-anchor="middle">53</text><text x="339" y="161" class="s" font-size="12" text-anchor="middle">2025</text>
+<path d="M366 144V128.4a4 4 0 0 1 4 -4h14a4 4 0 0 1 4 4V144z" fill="#59636e"/><text x="377" y="119.4" class="s" font-size="12" text-anchor="middle">125</text><text x="377" y="161" class="s" font-size="12" text-anchor="middle">2026</text>
+</svg>

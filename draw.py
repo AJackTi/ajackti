@@ -5,199 +5,132 @@
     python3 draw.py --check    # fail if anything is out of date
 """
 import json
-import math
 import sys
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 ACTIVITY = json.loads((ROOT / "activity.json").read_text(encoding="utf-8"))
+ICONS = json.loads((ROOT / "icons.json").read_text(encoding="utf-8"))["paths"]
+COLORS = {"go": "#00ADD8", "python": "#3776AB", "typescript": "#3178C6",
+          "postgresql": "#4169E1", "docker": "#6172FF"}
+TAGLINE = "Backend services in Go and Rust. Hands-on RAG."
 OWNER = "https://github.com/AJackTi/"
 SANS = 'system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif'
 
 THEMES = {
-    "light": {"ink": "#1c2430", "soft": "#5b6675", "mark": "#ffe45c", "marked": "#1c2430",
-              "rule": "#cfd6de", "panel": "#f4f6f8", "fill": "#dde3e9"},
-    "dark": {"ink": "#eef1f5", "soft": "#97a3b2", "mark": "#f2d43d", "marked": "#14181f",
-             "rule": "#39424e", "panel": "#161b22", "fill": "#2d3540"},
+    "light": {"ink": "#1f2328", "soft": "#59636e", "mark": "#ffe45c", "marked": "#1c2430", "rule": "#d1d9e0", "dot": "#59636e"},
+    "dark": {"ink": "#f0f6fc", "soft": "#9198a1", "mark": "#f2d43d", "marked": "#14181f", "rule": "#3d444d", "dot": "#9198a1"},
 }
 
 
-def svg(theme, width, height, title, body, css=""):
+def svg(theme, width, height, title, body):
     c = THEMES[theme]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="t">
 <title id="t">{escape(title)}</title>
-<style>
-text{{font-family:{SANS};fill:{c["ink"]}}} .b{{font-weight:700}} .s{{fill:{c["soft"]}}} .k{{fill:{c["marked"]};font-weight:700}}
-.sweep{{transform-box:fill-box;transform-origin:left;animation:sweep .5s ease-out backwards}}
-@keyframes sweep{{from{{transform:scaleX(0)}}}}
-{css}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
-</style>
+<style>text{{font-family:{SANS};fill:{c["ink"]}}} .b{{font-weight:600}} .s{{fill:{c["soft"]}}} .k{{fill:{c["marked"]};font-weight:700}}</style>
 {body}
 </svg>
 '''
 
 
-def bar(x, y, w, h, fill, extra=""):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{min(h / 2, 6):g}" fill="{fill}" {extra}/>'
+def icon(c, name, x, y, size):
+    """A logo in its brand colour, or in the text colour when the brand colour is black."""
+    fill = COLORS.get(name, c["ink"])
+    return f'<path transform="translate({x} {y}) scale({size / 24:g})" fill="{fill}" d="{ICONS[name]}"/>'
+
+
+def frame(c, width, height):
+    return f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="6" fill="none" stroke="{c["rule"]}"/>'
 
 
 def banner(theme):
-    """The name on the left; a page being searched, with the cited lines marked, on the right."""
     c = THEMES[theme]
-    out = [f'<rect x="-4" y="60" width="362" height="92" rx="6" fill="{c["mark"]}" class="sweep"/>',
-           '<text x="10" y="134" class="k" font-size="92" textLength="334" lengthAdjust="spacingAndGlyphs">AJackTi</text>',
-           '<text x="0" y="214" class="b" font-size="42">Go. Rust. RAG.</text>']
-    lines = [(300, 0), (250, 0), (300, 1), (210, 0), (290, 0), (315, 2), (240, 0), (270, 3)]
-    out.append(f'<rect x="452" y="12" width="384" height="252" rx="12" fill="{c["panel"]}" stroke="{c["rule"]}" stroke-width="2"/>')
-    for n, (w, hit) in enumerate(lines):
-        y = 36 + n * 27
-        if hit:
-            out.append(bar(474, y - 4, w, 20, c["mark"], f'class="sweep" style="animation-delay:{hit * .5:.1f}s"'))
-            out.append(f'<text x="{474 + w + 8}" y="{y + 12}" class="s b" font-size="20">[{hit}]</text>')
-        else:
-            out.append(bar(474, y, w * .86, 12, c["fill"]))
-    return svg(theme, 840, 276, "AJackTi. Go, Rust and RAG.", "\n".join(out))
+    return svg(theme, 400, 84, "AJackTi. " + TAGLINE,
+               f'<rect x="0" y="4" width="152" height="42" rx="4" fill="{c["mark"]}"/>'
+               '<text x="8" y="37" class="k" font-size="36" textLength="136" lengthAdjust="spacingAndGlyphs">AJackTi</text>'
+               f'<text x="0" y="74" class="s" font-size="16">{escape(TAGLINE)}</text>')
 
 
-# Each picture is drawn in a 410 x 150 box.
-def art_rerank(c):
-    before, after = [120, 70, 150, 95], [150, 120, 95, 70]
-    out = []
-    for i in range(4):
-        y = 22 + i * 30
-        out.append(bar(28, y, before[i], 18, c["mark"] if before[i] == 150 else c["fill"]))
-        out.append(bar(236, y, after[i], 18, c["mark"] if i == 0 else c["fill"]))
-        j = after.index(before[i])
-        out.append(f'<path d="M{34 + before[i]} {y + 9}C205 {y + 9} 205 {31 + j * 30} 230 {31 + j * 30}" fill="none" '
-                   f'stroke="{c["ink"] if j == 0 else c["rule"]}" stroke-width="{3 if j == 0 else 2}"/>')
-    return "".join(out)
+TOOLS = [("go", "Go"), ("rust", "Rust"), ("python", "Python"), ("typescript", "TypeScript"),
+         ("postgresql", "PostgreSQL"), ("kafka", "Kafka"), ("docker", "Docker"), ("langchain", "LangChain")]
 
 
-def art_layers(c):
-    out = []
-    for n, fill in enumerate([c["fill"], c["rule"], c["mark"]]):
-        r = 68 - n * 23
-        pts = " ".join(f"{205 + r * 1.5 * math.cos(math.radians(a)):.1f},{77 + r * math.sin(math.radians(a)):.1f}"
-                       for a in range(0, 360, 60))
-        out.append(f'<polygon points="{pts}" fill="{fill}" stroke="{c["panel"]}" stroke-width="4"/>')
-    return "".join(out)
+def tools(theme):
+    c = THEMES[theme]
+    body = "".join(icon(c, name, 8 + n * 51, 30, 26) for n, (name, _) in enumerate(TOOLS))
+    return svg(theme, 400, 84, "Tools: " + ", ".join(label for _, label in TOOLS), body)
 
 
-def art_stream(c):
-    out = [f'<rect x="{x}" y="34" width="86" height="86" rx="12" fill="{c["fill"]}"/>' for x in (28, 296)]
-    for y, a, b in ((60, 126, 284), (94, 284, 126)):
-        d = 1 if b > a else -1
-        out.append(f'<path d="M{a} {y}H{b}M{b - 11 * d} {y - 9}L{b} {y}L{b - 11 * d} {y + 9}" fill="none" stroke="{c["ink"]}" stroke-width="3"/>')
-        out.append(f'<circle cx="{205 - 34 * d}" cy="{y}" r="9" fill="{c["mark"]}" stroke="{c["ink"]}" stroke-width="2" class="{"go" if d > 0 else "back"}"/>')
-    return "".join(out)
-
-
-def art_rings(c):
-    rings = [(66, c["fill"]), (44, c["rule"]), (22, c["mark"])]
-    out = [f'<circle cx="205" cy="77" r="{r}" fill="{f}" stroke="{c["panel"]}" stroke-width="4"/>' for r, f in rings]
-    out += [f'<path d="M{a} 77H{b}M{b - 10 * d} 68L{b} 77L{b - 10 * d} 86" fill="none" stroke="{c["ink"]}" stroke-width="3"/>'
-            for a, b, d in ((60, 172, 1), (350, 238, -1))]
-    return "".join(out)
-
-
-def art_log(c):
-    out = []
-    for row, count in enumerate((7, 5, 6)):
-        y = 20 + row * 40
-        out.append(f'<path d="M28 {y + 15}H382" stroke="{c["rule"]}" stroke-width="2"/>')
-        for i in range(count):
-            last = i == count - 1
-            out.append(f'<rect x="{28 + i * 50}" y="{y}" width="42" height="30" rx="5" fill="{c["mark"] if last else c["fill"]}"'
-                       + (f' class="pop" style="animation-delay:{row * .5}s"' if last else "") + "/>")
-    return "".join(out)
-
-
-def art_checks(c):
-    out = []
-    for i, w in enumerate((220, 160, 190)):
-        y = 20 + i * 42
-        out.append(f'<rect x="60" y="{y}" width="32" height="32" rx="7" fill="{c["mark"]}"/>'
-                   f'<path d="M68 {y + 16}L74 {y + 23}L85 {y + 9}" fill="none" stroke="{c["marked"]}" stroke-width="4" '
-                   f'stroke-linecap="round" stroke-linejoin="round"/>' + bar(108, y + 9, w, 14, c["fill"]))
-    return "".join(out)
-
-
-MOTION = """.go{animation:go 2.4s ease-in-out infinite} .back{animation:back 2.4s ease-in-out infinite}
-.pop{animation:pop .6s ease-out backwards}
-@keyframes go{from{transform:translateX(-34px)}to{transform:translateX(92px)}}
-@keyframes back{from{transform:translateX(34px)}to{transform:translateX(-92px)}}
-@keyframes pop{from{transform:translateX(60px)}}"""
-
-CARDS = [  # repository, title, caption, picture
-    ("production-rag-example", "Production RAG", "Rerank, evaluate, guard", art_rerank),
-    ("agent-harness", "Agent harness", "Rules and checks for agents", art_checks),
-    ("rust-clean-api-template", "Rust API template", "Axum, SQLx, OpenAPI", art_layers),
-    ("rust-proto-template", "Rust gRPC template", "Protobuf, no protoc", art_stream),
-    ("go-clean-architecture", "Go service template", "PostgreSQL, clean layers", art_rings),
-    ("go-kafka", "Go and Kafka", "Commands become events", art_log),
+CARDS = [  # repository, icon, title, caption
+    ("production-rag-example", "python", "Production RAG", "Rerank, evaluate, guard"),
+    ("rust-clean-api-template", "rust", "Rust API template", "Axum, SQLx, OpenAPI"),
+    ("go-clean-architecture", "go", "Go service template", "PostgreSQL, clean layers"),
+    ("agent-harness", "python", "Agent harness", "Rules and checks for agents"),
+    ("rust-proto-template", "rust", "Rust gRPC template", "Protobuf, no protoc"),
+    ("go-kafka", "kafka", "Go and Kafka", "Commands become events"),
 ]
 
 
-def card(theme, title, caption, picture):
+def card(theme, name, title, caption):
     c = THEMES[theme]
-    return svg(theme, 410, 250, f"{title}: {caption}",
-               f'<rect x="1" y="1" width="408" height="248" rx="14" fill="{c["panel"]}" stroke="{c["rule"]}" stroke-width="2"/>'
-               f'<g transform="translate(0 6)">{picture(c)}</g>'
-               f'<text x="28" y="196" class="b" font-size="33">{escape(title)}</text>'
-               f'<text x="28" y="228" class="s" font-size="23">{escape(caption)}</text>', MOTION)
+    return svg(theme, 272, 72, f"{title}: {caption}",
+               frame(c, 272, 72) + icon(c, name, 16, 23, 26)
+               + f'<text x="58" y="32" class="b" font-size="15">{escape(title)}</text>'
+               f'<text x="58" y="53" class="s" font-size="13">{escape(caption)}</text>')
 
 
-STATIONS = [("LangChain", "Core"), ("LangGraph", "Agentic"), ("Flowise", "Visual"),
-            ("AnythingLLM", "Workspace"), ("Pathway", "Live files"), ("PrivateGPT", "Offline"),
-            ("Dify", "Pipelines"), ("RAGFlow", "Complex PDFs"), ("Production", "Ship it")]
+STATIONS = [  # repository, name, kind
+    ("langchain-rag-example", "LangChain", "Core"), ("langgraph-rag-example", "LangGraph", "Agentic"),
+    ("flowise-rag-example", "Flowise", "Visual"), ("anythingllm-rag-example", "AnythingLLM", "Workspace"),
+    ("pathway-rag-example", "Pathway", "Live files"), ("privategpt-rag-example", "PrivateGPT", "Offline"),
+    ("dify-rag-example", "Dify", "Pipelines"), ("ragflow", "RAGFlow", "Complex PDFs"),
+    ("production-rag-example", "Production", "Ship it")]
 
 
-def roadmap(theme):
-    """Nine stations on one line that turns back at the end of each row."""
+def stop(theme, n):
+    """One stop on the RAG line. Nine of them sit side by side, or three to a row on a phone."""
     c = THEMES[theme]
-    xs, ys = (130, 420, 710), (96, 236, 376)
-    out = ['<text x="0" y="30" class="b" font-size="30">Learn RAG in 9 stops</text>',
-           f'<path d="M130 96H762A70 70 0 0 1 762 236H78A70 70 0 0 0 78 376H710" fill="none" stroke="{c["rule"]}" stroke-width="10"/>']
-    for n, (name, kind) in enumerate(STATIONS):
-        row, col = divmod(n, 3)
-        x, y = xs[2 - col if row % 2 else col], ys[row]
-        last = n == len(STATIONS) - 1
-        out.append(f'<circle cx="{x}" cy="{y}" r="25" fill="{c["mark"] if last else c["panel"]}" stroke="{c["ink"]}" stroke-width="4"/>'
-                   f'<text x="{x}" y="{y + 9}" text-anchor="middle" class="{"k" if last else "b"}" font-size="25">{n + 1}</text>'
-                   f'<text x="{x}" y="{y + 56}" text-anchor="middle" class="b" font-size="27">{name}</text>'
-                   f'<text x="{x}" y="{y + 83}" text-anchor="middle" class="s" font-size="22">{kind}</text>')
-    title = "RAG roadmap in nine stops: " + ", ".join(f"{n} {k}" for n, k in STATIONS)
-    return svg(theme, 840, 490, title, "\n".join(out))
+    _, name, kind = STATIONS[n]
+    last = n == len(STATIONS) - 1
+    return svg(theme, 92, 72, f"{n + 1}. {name}: {kind}",
+               f'<path d="M{46 if n == 0 else 0} 18H{46 if last else 92}" stroke="{c["rule"]}" stroke-width="3"/>'
+               f'<circle cx="46" cy="18" r="13" fill="{c["mark"]}"/>'
+               f'<text x="46" y="23" text-anchor="middle" class="k" font-size="14">{n + 1}</text>'
+               f'<text x="46" y="50" text-anchor="middle" class="b" font-size="13">{name}</text>'
+               f'<text x="46" y="67" text-anchor="middle" class="s" font-size="12">{kind}</text>')
 
 
 def languages(theme):
-    """Commits per language and year. Dot area follows the count, with a minimum size."""
+    """Commits per language over all years: the five largest."""
     c = THEMES[theme]
-    years, rows = ACTIVITY["years"], ACTIVITY["commits"]
-    peak = max(max(v) for v in rows.values())
-    x0, dx, y0, dy = 178, 62, 92, 56
-    out = [f'<text x="0" y="30" class="b" font-size="30">Commits by language</text>']
-    out += [f'<text x="{x0 + j * dx}" y="{y0 - 14}" class="s" font-size="20" text-anchor="middle">{year}</text>'
-            for j, year in enumerate(years)]
-    for i, (name, counts) in enumerate(rows.items()):
-        y = y0 + 24 + i * dy
-        out.append(f'<path d="M{x0 - 26} {y}H{x0 + (len(years) - 1) * dx}" stroke="{c["rule"]}"/>'
-                   f'<text x="0" y="{y + 8}" class="b" font-size="23">{escape(name)}</text>')
-        for j, n in enumerate(counts):
-            if n:
-                now = j == len(years) - 1
-                out.append(f'<circle cx="{x0 + j * dx}" cy="{y}" r="{max(4, 26 * math.sqrt(n / peak)):.1f}" '
-                           f'fill="{c["mark"] if now else c["soft"]}"' + (f' stroke="{c["ink"]}" stroke-width="2"' if now else "") + "/>")
-        if counts[-1]:
-            out.append(f'<text x="{x0 + (len(years) - 1) * dx + 36}" y="{y + 8}" class="b" font-size="23">{counts[-1]}</text>')
-    title = "Commits by language and year. " + "; ".join(
-        f"{k}: " + ", ".join(f"{y} {n}" for y, n in zip(years, v) if n) for k, v in rows.items())
-    return svg(theme, 840, y0 + 24 + len(rows) * dy, title, "\n".join(out))
+    top = sorted(((sum(v), k) for k, v in ACTIVITY["commits"].items()), reverse=True)[:5]
+    out = [frame(c, 410, 172), '<text x="16" y="28" class="b" font-size="14">Commits by language</text>']
+    for i, (n, name) in enumerate(top):
+        y = 44 + i * 24
+        w = 220 * n / top[0][0]
+        out.append(f'<text x="16" y="{y + 12}" font-size="13">{escape(name)}</text>'
+                   f'<path d="M108 {y + 2}h{w - 4:.1f}a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-{w - 4:.1f}z" fill="{c["dot"]}"/>'
+                   f'<text x="{116 + w:.1f}" y="{y + 12}" class="s" font-size="13">{n}</text>')
+    return svg(theme, 410, 172, "Commits by language: " + ", ".join(f"{k} {n}" for n, k in top), "\n".join(out))
 
 
-def picture(name, alt, width="100%"):
+def years(theme):
+    """Commits per year over all languages."""
+    c = THEMES[theme]
+    totals = [sum(v) for v in zip(*ACTIVITY["commits"].values())]
+    out = [frame(c, 410, 172), '<text x="16" y="28" class="b" font-size="14">Commits by year</text>',
+           f'<path d="M16 144H394" stroke="{c["rule"]}"/>']
+    for j, (year, n) in enumerate(zip(ACTIVITY["years"], totals)):
+        x, h = 35 + j * 38, max(4, 84 * n / max(totals))
+        out.append(f'<path d="M{x - 11} 144V{140 - h + 4:.1f}a4 4 0 0 1 4 -4h14a4 4 0 0 1 4 4V144z" fill="{c["dot"]}"/>'
+                   f'<text x="{x}" y="{135 - h:.1f}" class="s" font-size="12" text-anchor="middle">{n}</text>'
+                   f'<text x="{x}" y="161" class="s" font-size="12" text-anchor="middle">{year}</text>')
+    return svg(theme, 410, 172, "Commits by year: " + ", ".join(f"{y} {n}" for y, n in zip(ACTIVITY["years"], totals)), "\n".join(out))
+
+
+def picture(name, alt, width):
+    """Fixed pixel widths, so pictures keep their size on a desktop and wrap on a phone."""
     return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/{name}-dark.svg">'
             f'<img src="./assets/{name}-light.svg" alt="{escape(alt)}" width="{width}"></picture>')
 
@@ -207,32 +140,48 @@ def link(repo, inner):
 
 
 def readme():
-    cards = "\n".join(link(repo, picture(repo, f"{title}: {caption}", "49%")) for repo, title, caption, _ in CARDS)
-    stops = ", ".join(name for name, _ in STATIONS)
+    cards = "\n".join(link(repo, picture(repo, f"{title}: {caption}", 272)) for repo, _, title, caption in CARDS)
+    # No spaces between stops, so that the line through them is unbroken.
+    stops = "".join(link(repo, picture(f"stop-{n + 1}", f"{n + 1}. {name}: {kind}", 92))
+                    for n, (repo, name, kind) in enumerate(STATIONS))
     return f'''<!-- Generated by draw.py. Edit that file or activity.json, then run: python3 draw.py -->
-{picture("banner", "AJackTi. Go, Rust and RAG.")}
+<p>
+{picture("banner", "AJackTi. " + TAGLINE, 400)}
+{picture("tools", "Tools: " + ", ".join(label for _, label in TOOLS), 400)}
+</p>
 
-<p align="center">
+### Projects
+
+<p>
 {cards}
 </p>
 
-{link("rag-mastery-roadmap", picture("roadmap", "Learn RAG in nine stops: " + stops))}
+### Learn RAG in 9 stops
 
-<br>
+<p>{stops}</p>
 
-{picture("languages", "Commits by language and year, 2017 to " + str(ACTIVITY["years"][-1]))}
+Start with the {link("rag-mastery-roadmap", "roadmap")}, in English and Vietnamese.
 
-<sub>My commits in public repositories, forks excluded. Counted on {ACTIVITY["as_of"]}. <a href="./ask.py">Ask this profile a question</a></sub>
+### Activity
+
+<p>
+{picture("languages", "Commits by language", 410)}
+{picture("years", "Commits by year", 410)}
+</p>
+
+<sub>Commits in my public repositories, forks excluded, by each repository's main language. Counted on {ACTIVITY["as_of"]}.</sub>
 '''
 
 
 def outputs():
     files = {"README.md": readme()}
     for theme in THEMES:
-        for name, draw in (("banner", banner), ("roadmap", roadmap), ("languages", languages)):
+        for name, draw in (("banner", banner), ("tools", tools), ("languages", languages), ("years", years)):
             files[f"assets/{name}-{theme}.svg"] = draw(theme)
-        for repo, title, caption, art in CARDS:
-            files[f"assets/{repo}-{theme}.svg"] = card(theme, title, caption, art)
+        for repo, *rest in CARDS:
+            files[f"assets/{repo}-{theme}.svg"] = card(theme, *rest)
+        for n in range(len(STATIONS)):
+            files[f"assets/stop-{n + 1}-{theme}.svg"] = stop(theme, n)
     return files
 
 
