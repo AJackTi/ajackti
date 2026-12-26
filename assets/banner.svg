@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">AJackTi: backend and AI engineering</title>
+  <desc id="d">Go and Rust services, retrieval-augmented generation, and agent tooling.</desc>
+  <rect width="1200" height="300" rx="16" fill="#10201d"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace">
+    <text x="64" y="128" font-size="72" font-weight="700" fill="#f2f5ec">AJackTi</text>
+    <text x="64" y="184" font-size="27" fill="#b9c9c0">Backend &amp; AI engineering</text>
+    <text x="64" y="236" font-size="21" fill="#ffb454">Go / Rust / Python</text>
+    <g font-size="19" fill="#f2f5ec" text-anchor="middle">
+      <g fill="none" stroke="#58736a" stroke-width="2">
+        <path d="M784 150H840M960 150H1016"/>
+        <path d="M900 122V88M900 178V212"/>
+      </g>
+      <g fill="#1b332e" stroke="#58736a" stroke-width="2">
+        <rect x="664" y="122" width="120" height="56" rx="8"/>
+        <rect x="1016" y="122" width="120" height="56" rx="8"/>
+        <rect x="830" y="32" width="140" height="56" rx="8"/>
+        <rect x="830" y="212" width="140" height="56" rx="8"/>
+      </g>
+      <rect x="840" y="122" width="120" height="56" rx="8" fill="#ffb454"/>
+      <text x="724" y="157">client</text>
+      <text x="900" y="157" fill="#10201d" font-weight="700">service</text>
+      <text x="1076" y="157">store</text>
+      <text x="900" y="67">agents</text>
+      <text x="900" y="247">retrieval</text>
+    </g>
+  </g>
+</svg>
