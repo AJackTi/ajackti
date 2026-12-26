@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 250" role="img" aria-labelledby="t">
+<title id="t">Go and Kafka: Commands become events</title>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1c2430} .b{font-weight:700} .s{fill:#5b6675} .k{fill:#1c2430;font-weight:700}
+.sweep{transform-box:fill-box;transform-origin:left;animation:sweep .5s ease-out backwards}
+@keyframes sweep{from{transform:scaleX(0)}}
+.go{animation:go 2.4s ease-in-out infinite} .back{animation:back 2.4s ease-in-out infinite}
+.pop{animation:pop .6s ease-out backwards}
+@keyframes go{from{transform:translateX(-34px)}to{transform:translateX(92px)}}
+@keyframes back{from{transform:translateX(34px)}to{transform:translateX(-92px)}}
+@keyframes pop{from{transform:translateX(60px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="408" height="248" rx="14" fill="#f4f6f8" stroke="#cfd6de" stroke-width="2"/><g transform="translate(0 6)"><path d="M28 35H382" stroke="#cfd6de" stroke-width="2"/><rect x="28" y="20" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="78" y="20" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="128" y="20" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="178" y="20" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="228" y="20" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="278" y="20" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="328" y="20" width="42" height="30" rx="5" fill="#ffe45c" class="pop" style="animation-delay:0.0s"/><path d="M28 75H382" stroke="#cfd6de" stroke-width="2"/><rect x="28" y="60" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="78" y="60" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="128" y="60" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="178" y="60" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="228" y="60" width="42" height="30" rx="5" fill="#ffe45c" class="pop" style="animation-delay:0.5s"/><path d="M28 115H382" stroke="#cfd6de" stroke-width="2"/><rect x="28" y="100" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="78" y="100" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="128" y="100" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="178" y="100" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="228" y="100" width="42" height="30" rx="5" fill="#dde3e9"/><rect x="278" y="100" width="42" height="30" rx="5" fill="#ffe45c" class="pop" style="animation-delay:1.0s"/></g><text x="28" y="196" class="b" font-size="33">Go and Kafka</text><text x="28" y="228" class="s" font-size="23">Commands become events</text>
+</svg>

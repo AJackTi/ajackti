@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 250" role="img" aria-labelledby="t">
+<title id="t">Go service template: PostgreSQL, clean layers</title>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1c2430} .b{font-weight:700} .s{fill:#5b6675} .k{fill:#1c2430;font-weight:700}
+.sweep{transform-box:fill-box;transform-origin:left;animation:sweep .5s ease-out backwards}
+@keyframes sweep{from{transform:scaleX(0)}}
+.go{animation:go 2.4s ease-in-out infinite} .back{animation:back 2.4s ease-in-out infinite}
+.pop{animation:pop .6s ease-out backwards}
+@keyframes go{from{transform:translateX(-34px)}to{transform:translateX(92px)}}
+@keyframes back{from{transform:translateX(34px)}to{transform:translateX(-92px)}}
+@keyframes pop{from{transform:translateX(60px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="408" height="248" rx="14" fill="#f4f6f8" stroke="#cfd6de" stroke-width="2"/><g transform="translate(0 6)"><circle cx="205" cy="77" r="66" fill="#dde3e9" stroke="#f4f6f8" stroke-width="4"/><circle cx="205" cy="77" r="44" fill="#cfd6de" stroke="#f4f6f8" stroke-width="4"/><circle cx="205" cy="77" r="22" fill="#ffe45c" stroke="#f4f6f8" stroke-width="4"/><path d="M60 77H172M162 68L172 77L162 86" fill="none" stroke="#1c2430" stroke-width="3"/><path d="M350 77H238M248 68L238 77L248 86" fill="none" stroke="#1c2430" stroke-width="3"/></g><text x="28" y="196" class="b" font-size="33">Go service template</text><text x="28" y="228" class="s" font-size="23">PostgreSQL, clean layers</text>
+</svg>

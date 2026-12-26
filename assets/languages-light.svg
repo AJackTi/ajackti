@@ -1,50 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 528" role="img" aria-labelledby="t d">
-<title id="t">Commits by language and year</title>
-<desc id="d">Go: 2021 10, 2022 21, 2023 215, 2024 21, 2025 22, 2026 46; Rust: 2023 216, 2024 2, 2025 4, 2026 13; Python: 2017 66, 2018 30, 2019 1, 2022 6, 2023 223, 2024 6, 2025 2, 2026 58; TypeScript: 2020 12, 2021 8, 2024 40, 2025 25, 2026 8; JavaScript: 2017 33, 2019 81, 2020 1, 2021 38, 2022 25, 2023 20, 2024 22; Solidity: 2021 2, 2022 8, 2024 33; C#: 2018 27, 2020 21</desc>
-<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:18px;fill:#1c2430} .f{fill:#5b6675;font-size:17px} .r{font-weight:700}</style>
-<text x="0" y="24" class="f">Commits by language, public repositories</text>
-<text x="178" y="64" class="f" text-anchor="middle">2017</text>
-<text x="240" y="64" class="f" text-anchor="middle">2018</text>
-<text x="302" y="64" class="f" text-anchor="middle">2019</text>
-<text x="364" y="64" class="f" text-anchor="middle">2020</text>
-<text x="426" y="64" class="f" text-anchor="middle">2021</text>
-<text x="488" y="64" class="f" text-anchor="middle">2022</text>
-<text x="550" y="64" class="f" text-anchor="middle">2023</text>
-<text x="612" y="64" class="f" text-anchor="middle">2024</text>
-<text x="674" y="64" class="f" text-anchor="middle">2025</text>
-<text x="736" y="64" class="f" text-anchor="middle">2026</text>
-<path d="M152 108H736" stroke="#cfd6de"/><text x="0" y="114" class="r">Go</text>
-<circle cx="426" cy="108" r="5.5" fill="#5b6675"/>
-<circle cx="488" cy="108" r="8.0" fill="#5b6675"/>
-<circle cx="550" cy="108" r="25.5" fill="#5b6675"/>
-<circle cx="612" cy="108" r="8.0" fill="#5b6675"/>
-<circle cx="674" cy="108" r="8.2" fill="#5b6675"/>
-<circle cx="736" cy="108" r="11.8" fill="#ffe45c" stroke="#1c2430" stroke-width="2"/>
-<text x="774" y="114" class="r">46</text>
-<path d="M152 166H736" stroke="#cfd6de"/><text x="0" y="172" class="r">Rust</text>
-<circle cx="550" cy="166" r="25.6" fill="#5b6675"/>
-<circle cx="612" cy="166" r="4.0" fill="#5b6675"/>
-<circle cx="674" cy="166" r="4.0" fill="#5b6675"/>
-<circle cx="736" cy="166" r="6.3" fill="#ffe45c" stroke="#1c2430" stroke-width="2"/>
-<text x="774" y="172" class="r">13</text>
-<path d="M152 224H736" stroke="#cfd6de"/><text x="0" y="230" class="r">Python</text>
-<circle cx="178" cy="224" r="14.1" fill="#5b6675"/>
-<circle cx="240" cy="224" r="9.5" fill="#5b6675"/>
-<circle cx="302" cy="224" r="4.0" fill="#5b6675"/>
-<circle cx="488" cy="224" r="4.3" fill="#5b6675"/>
-<circle cx="550" cy="224" r="26.0" fill="#5b6675"/>
-<circle cx="612" cy="224" r="4.3" fill="#5b6675"/>
-<circle cx="674" cy="224" r="4.0" fill="#5b6675"/>
-<circle cx="736" cy="224" r="13.3" fill="#ffe45c" stroke="#1c2430" stroke-width="2"/>
-<text x="774" y="230" class="r">58</text>
-<path d="M152 282H736" stroke="#cfd6de"/><text x="0" y="288" class="r">TypeScript</text>
-<circle cx="364" cy="282" r="6.0" fill="#5b6675"/>
-<circle cx="426" cy="282" r="4.9" fill="#5b6675"/>
-<circle cx="612" cy="282" r="11.0" fill="#5b6675"/>
-<circle cx="674" cy="282" r="8.7" fill="#5b6675"/>
-<circle cx="736" cy="282" r="4.9" fill="#ffe45c" stroke="#1c2430" stroke-width="2"/>
-<text x="774" y="288" class="r">8</text>
-<path d="M152 340H736" stroke="#cfd6de"/><text x="0" y="346" class="r">JavaScript</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 508" role="img" aria-labelledby="t">
+<title id="t">Commits by language and year. Go: 2021 10, 2022 21, 2023 215, 2024 21, 2025 22, 2026 46; Rust: 2023 216, 2024 2, 2025 4, 2026 13; Python: 2017 66, 2018 30, 2019 1, 2022 6, 2023 223, 2024 6, 2025 2, 2026 58; TypeScript: 2020 12, 2021 8, 2024 40, 2025 25, 2026 8; JavaScript: 2017 33, 2019 81, 2020 1, 2021 38, 2022 25, 2023 20, 2024 22; Solidity: 2021 2, 2022 8, 2024 33; C#: 2018 27, 2020 21</title>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1c2430} .b{font-weight:700} .s{fill:#5b6675} .k{fill:#1c2430;font-weight:700}
+.sweep{transform-box:fill-box;transform-origin:left;animation:sweep .5s ease-out backwards}
+@keyframes sweep{from{transform:scaleX(0)}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<text x="0" y="30" class="b" font-size="30">Commits by language</text>
+<text x="178" y="78" class="s" font-size="20" text-anchor="middle">2017</text>
+<text x="240" y="78" class="s" font-size="20" text-anchor="middle">2018</text>
+<text x="302" y="78" class="s" font-size="20" text-anchor="middle">2019</text>
+<text x="364" y="78" class="s" font-size="20" text-anchor="middle">2020</text>
+<text x="426" y="78" class="s" font-size="20" text-anchor="middle">2021</text>
+<text x="488" y="78" class="s" font-size="20" text-anchor="middle">2022</text>
+<text x="550" y="78" class="s" font-size="20" text-anchor="middle">2023</text>
+<text x="612" y="78" class="s" font-size="20" text-anchor="middle">2024</text>
+<text x="674" y="78" class="s" font-size="20" text-anchor="middle">2025</text>
+<text x="736" y="78" class="s" font-size="20" text-anchor="middle">2026</text>
+<path d="M152 116H736" stroke="#cfd6de"/><text x="0" y="124" class="b" font-size="23">Go</text>
+<circle cx="426" cy="116" r="5.5" fill="#5b6675"/>
+<circle cx="488" cy="116" r="8.0" fill="#5b6675"/>
+<circle cx="550" cy="116" r="25.5" fill="#5b6675"/>
+<circle cx="612" cy="116" r="8.0" fill="#5b6675"/>
+<circle cx="674" cy="116" r="8.2" fill="#5b6675"/>
+<circle cx="736" cy="116" r="11.8" fill="#ffe45c" stroke="#1c2430" stroke-width="2"/>
+<text x="772" y="124" class="b" font-size="23">46</text>
+<path d="M152 172H736" stroke="#cfd6de"/><text x="0" y="180" class="b" font-size="23">Rust</text>
+<circle cx="550" cy="172" r="25.6" fill="#5b6675"/>
+<circle cx="612" cy="172" r="4.0" fill="#5b6675"/>
+<circle cx="674" cy="172" r="4.0" fill="#5b6675"/>
+<circle cx="736" cy="172" r="6.3" fill="#ffe45c" stroke="#1c2430" stroke-width="2"/>
+<text x="772" y="180" class="b" font-size="23">13</text>
+<path d="M152 228H736" stroke="#cfd6de"/><text x="0" y="236" class="b" font-size="23">Python</text>
+<circle cx="178" cy="228" r="14.1" fill="#5b6675"/>
+<circle cx="240" cy="228" r="9.5" fill="#5b6675"/>
+<circle cx="302" cy="228" r="4.0" fill="#5b6675"/>
+<circle cx="488" cy="228" r="4.3" fill="#5b6675"/>
+<circle cx="550" cy="228" r="26.0" fill="#5b6675"/>
+<circle cx="612" cy="228" r="4.3" fill="#5b6675"/>
+<circle cx="674" cy="228" r="4.0" fill="#5b6675"/>
+<circle cx="736" cy="228" r="13.3" fill="#ffe45c" stroke="#1c2430" stroke-width="2"/>
+<text x="772" y="236" class="b" font-size="23">58</text>
+<path d="M152 284H736" stroke="#cfd6de"/><text x="0" y="292" class="b" font-size="23">TypeScript</text>
+<circle cx="364" cy="284" r="6.0" fill="#5b6675"/>
+<circle cx="426" cy="284" r="4.9" fill="#5b6675"/>
+<circle cx="612" cy="284" r="11.0" fill="#5b6675"/>
+<circle cx="674" cy="284" r="8.7" fill="#5b6675"/>
+<circle cx="736" cy="284" r="4.9" fill="#ffe45c" stroke="#1c2430" stroke-width="2"/>
+<text x="772" y="292" class="b" font-size="23">8</text>
+<path d="M152 340H736" stroke="#cfd6de"/><text x="0" y="348" class="b" font-size="23">JavaScript</text>
 <circle cx="178" cy="340" r="10.0" fill="#5b6675"/>
 <circle cx="302" cy="340" r="15.7" fill="#5b6675"/>
 <circle cx="364" cy="340" r="4.0" fill="#5b6675"/>
@@ -52,15 +57,11 @@
 <circle cx="488" cy="340" r="8.7" fill="#5b6675"/>
 <circle cx="550" cy="340" r="7.8" fill="#5b6675"/>
 <circle cx="612" cy="340" r="8.2" fill="#5b6675"/>
-<text x="774" y="346" class="r"></text>
-<path d="M152 398H736" stroke="#cfd6de"/><text x="0" y="404" class="r">Solidity</text>
-<circle cx="426" cy="398" r="4.0" fill="#5b6675"/>
-<circle cx="488" cy="398" r="4.9" fill="#5b6675"/>
-<circle cx="612" cy="398" r="10.0" fill="#5b6675"/>
-<text x="774" y="404" class="r"></text>
-<path d="M152 456H736" stroke="#cfd6de"/><text x="0" y="462" class="r">C#</text>
-<circle cx="240" cy="456" r="9.0" fill="#5b6675"/>
-<circle cx="364" cy="456" r="8.0" fill="#5b6675"/>
-<text x="774" y="462" class="r"></text>
-<text x="0" y="520" class="f">Bigger dots mean more commits. Yellow is 2026, with its count beside it.</text>
+<path d="M152 396H736" stroke="#cfd6de"/><text x="0" y="404" class="b" font-size="23">Solidity</text>
+<circle cx="426" cy="396" r="4.0" fill="#5b6675"/>
+<circle cx="488" cy="396" r="4.9" fill="#5b6675"/>
+<circle cx="612" cy="396" r="10.0" fill="#5b6675"/>
+<path d="M152 452H736" stroke="#cfd6de"/><text x="0" y="460" class="b" font-size="23">C#</text>
+<circle cx="240" cy="452" r="9.0" fill="#5b6675"/>
+<circle cx="364" cy="452" r="8.0" fill="#5b6675"/>
 </svg>

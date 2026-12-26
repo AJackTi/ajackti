@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 250" role="img" aria-labelledby="t">
+<title id="t">Production RAG: Rerank, evaluate, guard</title>
+<style>
+text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1c2430} .b{font-weight:700} .s{fill:#5b6675} .k{fill:#1c2430;font-weight:700}
+.sweep{transform-box:fill-box;transform-origin:left;animation:sweep .5s ease-out backwards}
+@keyframes sweep{from{transform:scaleX(0)}}
+.go{animation:go 2.4s ease-in-out infinite} .back{animation:back 2.4s ease-in-out infinite}
+.pop{animation:pop .6s ease-out backwards}
+@keyframes go{from{transform:translateX(-34px)}to{transform:translateX(92px)}}
+@keyframes back{from{transform:translateX(34px)}to{transform:translateX(-92px)}}
+@keyframes pop{from{transform:translateX(60px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="408" height="248" rx="14" fill="#f4f6f8" stroke="#cfd6de" stroke-width="2"/><g transform="translate(0 6)"><rect x="28" y="22" width="120" height="18" rx="6" fill="#dde3e9" /><rect x="236" y="22" width="150" height="18" rx="6" fill="#ffe45c" /><path d="M154 31C205 31 205 61 230 61" fill="none" stroke="#cfd6de" stroke-width="2"/><rect x="28" y="52" width="70" height="18" rx="6" fill="#dde3e9" /><rect x="236" y="52" width="120" height="18" rx="6" fill="#dde3e9" /><path d="M104 61C205 61 205 121 230 121" fill="none" stroke="#cfd6de" stroke-width="2"/><rect x="28" y="82" width="150" height="18" rx="6" fill="#ffe45c" /><rect x="236" y="82" width="95" height="18" rx="6" fill="#dde3e9" /><path d="M184 91C205 91 205 31 230 31" fill="none" stroke="#1c2430" stroke-width="3"/><rect x="28" y="112" width="95" height="18" rx="6" fill="#dde3e9" /><rect x="236" y="112" width="70" height="18" rx="6" fill="#dde3e9" /><path d="M129 121C205 121 205 91 230 91" fill="none" stroke="#cfd6de" stroke-width="2"/></g><text x="28" y="196" class="b" font-size="33">Production RAG</text><text x="28" y="228" class="s" font-size="23">Rerank, evaluate, guard</text>
+</svg>
