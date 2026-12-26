@@ -19,6 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 DATA = json.loads((ROOT / "sources.json").read_text(encoding="utf-8"))
 SOURCES = DATA["sources"]
+ACTIVITY = json.loads((ROOT / "activity.json").read_text(encoding="utf-8"))
 OWNER = "https://github.com/AJackTi/"
 
 STOP = set("""a an and any are as at be by can do does for from have how i in is it its me my
@@ -134,6 +135,71 @@ text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",
 '''
 
 
+MONO = 'font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace'
+
+
+def languages(theme):
+    """Commits per language and year. Dot area follows the count, with a minimum size."""
+    c = THEMES[theme]
+    years, rows = ACTIVITY["years"], ACTIVITY["commits"]
+    peak = max(max(v) for v in rows.values())
+    x0, dx, y0, dy = 178, 62, 84, 58
+    out = [f'<text x="0" y="24" class="f">Commits by language, public repositories</text>']
+    for j, year in enumerate(years):
+        out.append(f'<text x="{x0 + j * dx}" y="{y0 - 20}" class="f" text-anchor="middle">{year}</text>')
+    for i, (name, counts) in enumerate(rows.items()):
+        y = y0 + 24 + i * dy
+        out.append(f'<path d="M{x0 - 26} {y}H{x0 + (len(years) - 1) * dx}" stroke="{c["rule"]}"/>'
+                   f'<text x="0" y="{y + 6}" class="r">{escape(name)}</text>')
+        for j, n in enumerate(counts):
+            if n:
+                r = max(4, 26 * math.sqrt(n / peak))
+                fill = c["mark"] if years[j] == years[-1] else c["soft"]
+                edge = f' stroke="{c["ink"]}" stroke-width="2"' if years[j] == years[-1] else ""
+                out.append(f'<circle cx="{x0 + j * dx}" cy="{y}" r="{r:.1f}" fill="{fill}"{edge}/>')
+        out.append(f'<text x="{x0 + (len(years) - 1) * dx + 38}" y="{y + 6}" class="r">{counts[-1] or ""}</text>')
+    height = y0 + 24 + len(rows) * dy + 14
+    desc = "; ".join(f"{k}: " + ", ".join(f"{y} {n}" for y, n in zip(years, v) if n) for k, v in rows.items())
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 {height}" role="img" aria-labelledby="t d">
+<title id="t">Commits by language and year</title>
+<desc id="d">{escape(desc)}</desc>
+<style>text{{{MONO};font-size:18px;fill:{c["ink"]}}} .f{{fill:{c["soft"]};font-size:17px}} .r{{font-weight:700}}</style>
+{chr(10).join(out)}
+<text x="0" y="{height - 8}" class="f">Bigger dots mean more commits. Yellow is {years[-1]}, with its count beside it.</text>
+</svg>
+'''
+
+
+def terminal():
+    """A recorded run of production-rag-example, shortened to two of its five steps."""
+    out, y = [], 78
+    for line in DATA["terminal"]:
+        kind = "k" if line.startswith("$") else "g" if line.startswith("===") else "h" if line.startswith("!") else "p"
+        for part in wrap(line.lstrip("!"), 74):
+            if kind == "h":
+                out.append(f'<rect x="28" y="{y - 19}" width="{len(part) * 10.2 + 8:.1f}" height="26" rx="3" fill="#f2d43d"/>')
+            out.append(f'<text x="32" y="{y}" class="{kind}" textLength="{len(part) * 10.2:.1f}" '
+                       f'lengthAdjust="spacingAndGlyphs">{escape(part)}</text>')
+            y += 28
+        y += 8
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 {y}" role="img" aria-labelledby="t d">
+<title id="t">Output of make demo in production-rag-example</title>
+<desc id="d">{escape(" ".join(x.lstrip("!") for x in DATA["terminal"]))}</desc>
+<style>text{{{MONO};font-size:17px;fill:#d5dbe3}} .g{{fill:#97a3b2}} .k{{fill:#fff;font-weight:700}} .h{{fill:#14181f}}</style>
+<rect width="840" height="{y}" rx="10" fill="#161b22"/>
+<text x="32" y="38" class="g">production-rag-example</text>
+{chr(10).join(out)}
+</svg>
+'''
+
+
+def picture(name, alt):
+    return f'''<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/{name}-dark.svg">
+  <img src="./assets/{name}-light.svg" alt="{escape(alt)}" width="100%">
+</picture>'''
+
+
 def readme():
     order = []  # citation numbers follow first use on the page
 
@@ -148,18 +214,37 @@ def readme():
 
     answer(DATA["hero"])  # the picture's [1], [2], [3] match the list below
     blocks = [f"### {q}\n\n{answer(q)}" for q in DATA["questions"]]
+    blocks[1] += '\n\n<img src="./assets/terminal.svg" alt="Demo output: an injected line is stripped from a document, and a direct injection is blocked" width="100%">'
+    year = ACTIVITY["years"][-1]
+    latest = sorted(((v[-1], k) for k, v in ACTIVITY["commits"].items() if v[-1]), reverse=True)
+    counts = ", ".join(f"{k} {n}" for n, k in latest)
+    audience = "\n".join(f"- **{who}** {what}" for who, what in DATA["audience"])
+    recent = "\n".join(f"- **{when}:** {what}" for when, what in DATA["recent"])
     order += [i for i in range(len(SOURCES)) if i not in order]
     listing = "\n".join(f'{n}. [{SOURCES[i]["repo"]}]({OWNER}{SOURCES[i]["repo"]})' for n, i in enumerate(order, 1))
-    alt = escape(DATA["hero"] + " Answered with highlighted passages from my repositories.")
-    return f'''<!-- Generated by ask.py from sources.json. Edit those, then run: python3 ask.py --build -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/answer-dark.svg">
-  <img src="./assets/answer-light.svg" alt="{alt}" width="100%">
-</picture>
+    top = picture("answer", DATA["hero"] + " Answered with highlighted passages from my repositories.")
+    return f'''<!-- Generated by ask.py from sources.json and activity.json. Edit those, then run: python3 ask.py --build -->
+{top}
 
 I'm AJackTi. I build backend services in Go and Rust, and RAG systems that show their sources. This profile works the same way: every answer cites a repository you can open, and a question without evidence gets no answer.
 
 {(chr(10) * 2).join(blocks)}
+
+### Who are these repositories for?
+
+{audience}
+
+### Which languages do you write?
+
+Commits in {year}: {counts}.
+
+{picture("languages", "Commits by language and year, 2017 to 2026")}
+
+<sub>{ACTIVITY["method"]} Counted on {ACTIVITY["as_of"]}.</sub>
+
+### What have you been doing lately?
+
+{recent}
 
 ### Ask your own
 
@@ -177,7 +262,9 @@ It needs Python 3 and nothing else. There is no model behind it, only [a short s
 
 
 def outputs():
-    return {"README.md": readme(), "assets/answer-light.svg": hero("light"), "assets/answer-dark.svg": hero("dark")}
+    return {"README.md": readme(), "assets/answer-light.svg": hero("light"), "assets/answer-dark.svg": hero("dark"),
+            "assets/languages-light.svg": languages("light"), "assets/languages-dark.svg": languages("dark"),
+            "assets/terminal.svg": terminal()}
 
 
 def main(argv):

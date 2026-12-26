@@ -1,26 +1,104 @@
 {
   "sources": [
-    {"repo": "rag-mastery-roadmap", "text": "A roadmap for choosing a RAG stack: nine projects in learning order, with a decision matrix, in English and Vietnamese."},
-    {"repo": "production-rag-example", "text": "Production RAG with two-stage reranking, answer evaluation, latency tracing, and guardrails against prompt injection and PII leaks."},
-    {"repo": "langchain-rag-example", "text": "Core RAG in LangChain: hybrid search, answers with citations, refusal when evidence is missing, and evaluation."},
-    {"repo": "langgraph-rag-example", "text": "Agentic RAG in LangGraph that routes queries, rewrites weak searches and checks its own answer for hallucination."},
-    {"repo": "flowise-rag-example", "text": "Visual RAG workflows in Flowise, called over REST and streaming APIs."},
-    {"repo": "anythingllm-rag-example", "text": "Private workspace RAG in AnythingLLM with an embedded LanceDB."},
-    {"repo": "pathway-rag-example", "text": "Live RAG in Pathway: the index follows files as they are created, changed or deleted."},
-    {"repo": "privategpt-rag-example", "text": "Air-gapped RAG in PrivateGPT, so documents stay on the local machine."},
-    {"repo": "dify-rag-example", "text": "Knowledge pipelines in Dify, with retrieval testing and a streaming chat API."},
-    {"repo": "rust-clean-api-template", "text": "A Rust API template with Axum, SQLx and OpenAPI. Crate boundaries enforce the architecture, and it starts with no external services."},
-    {"repo": "rust-proto-template", "text": "A Rust gRPC and Protobuf template with breaking-change checks and no protoc install."},
-    {"repo": "go-clean-architecture", "text": "A Go service template with PostgreSQL, idempotent creates, explicit migrations and graceful shutdown."},
-    {"repo": "go-kafka", "text": "A Go service that turns task commands into events and publishes them to Kafka."},
-    {"repo": "agent-harness", "text": "The policy, domain profiles and verification CLI I use to run coding agents across projects."}
+    {
+      "repo": "rag-mastery-roadmap",
+      "text": "A roadmap for choosing a RAG stack: nine projects in learning order, with a decision matrix, in English and Vietnamese."
+    },
+    {
+      "repo": "production-rag-example",
+      "text": "Production RAG with two-stage reranking, answer evaluation, latency tracing, and guardrails against prompt injection and PII leaks."
+    },
+    {
+      "repo": "langchain-rag-example",
+      "text": "Core RAG in LangChain: hybrid search, answers with citations, refusal when evidence is missing, and evaluation."
+    },
+    {
+      "repo": "langgraph-rag-example",
+      "text": "Agentic RAG in LangGraph that routes queries, rewrites weak searches and checks its own answer for hallucination."
+    },
+    {
+      "repo": "flowise-rag-example",
+      "text": "Visual RAG workflows in Flowise, called over REST and streaming APIs."
+    },
+    {
+      "repo": "anythingllm-rag-example",
+      "text": "Private workspace RAG in AnythingLLM with an embedded LanceDB."
+    },
+    {
+      "repo": "pathway-rag-example",
+      "text": "Live RAG in Pathway: the index follows files as they are created, changed or deleted."
+    },
+    {
+      "repo": "privategpt-rag-example",
+      "text": "Air-gapped RAG in PrivateGPT, so documents stay on the local machine."
+    },
+    {
+      "repo": "dify-rag-example",
+      "text": "Knowledge pipelines in Dify, with retrieval testing and a streaming chat API."
+    },
+    {
+      "repo": "rust-clean-api-template",
+      "text": "A Rust API template with Axum, SQLx and OpenAPI. Crate boundaries enforce the architecture, and it starts with no external services."
+    },
+    {
+      "repo": "rust-proto-template",
+      "text": "A Rust gRPC and Protobuf template with breaking-change checks and no protoc install."
+    },
+    {
+      "repo": "go-clean-architecture",
+      "text": "A Go service template with PostgreSQL, idempotent creates, explicit migrations and graceful shutdown."
+    },
+    {
+      "repo": "go-kafka",
+      "text": "A Go service that turns task commands into events and publishes them to Kafka."
+    },
+    {
+      "repo": "agent-harness",
+      "text": "The policy, domain profiles and verification CLI I use to run coding agents across projects."
+    }
   ],
   "hero": "How do I check and evaluate RAG answers?",
   "questions": [
     "Which RAG stack should I choose?",
+    "How do you stop prompt injection?",
     "Is there a Rust API template I can start from?",
     "What does a Go service of yours look like?",
     "How do you keep coding agents in check?",
     "Are you a 10x ninja rockstar?"
+  ],
+  "terminal": [
+    "$ make demo",
+    "=== [3/5] Indirect Prompt-Injection Defense (vendor_memo.md trap) ===",
+    "!Guardrail stripped 1 embedded injection line(s)!",
+    "=== [4/5] Direct Prompt-Injection Fail-Closed Block ===",
+    "!Blocked cleanly -> Input blocked by prompt-injection guardrail (instruction-override pattern detected)."
+  ],
+  "audience": [
+    [
+      "Learning RAG?",
+      "Eight labs, one tool or topic each, with offline demos that need no API key. Guides are in English and Vietnamese."
+    ],
+    [
+      "Starting a service?",
+      "Go and Rust templates with tests, CI and containers or generators already wired up."
+    ],
+    [
+      "Running coding agents?",
+      "A harness that keeps their rules, domain profiles and checks in one place."
+    ]
+  ],
+  "recent": [
+    [
+      "December 2026",
+      "published eight RAG labs and the roadmap that connects them, released Rust templates for clean architecture, CRUD and Protobuf, and reworked the Go templates."
+    ],
+    [
+      "October to November 2026",
+      "built the agent harness."
+    ],
+    [
+      "August 2026",
+      "went back through older Go services to add tests, CI and security fixes."
+    ]
   ]
 }

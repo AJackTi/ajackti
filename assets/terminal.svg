@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 286" role="img" aria-labelledby="t d">
+<title id="t">Output of make demo in production-rag-example</title>
+<desc id="d">$ make demo === [3/5] Indirect Prompt-Injection Defense (vendor_memo.md trap) === Guardrail stripped 1 embedded injection line(s)! === [4/5] Direct Prompt-Injection Fail-Closed Block === Blocked cleanly -&gt; Input blocked by prompt-injection guardrail (instruction-override pattern detected).</desc>
+<style>text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:17px;fill:#d5dbe3} .g{fill:#97a3b2} .k{fill:#fff;font-weight:700} .h{fill:#14181f}</style>
+<rect width="840" height="286" rx="10" fill="#161b22"/>
+<text x="32" y="38" class="g">production-rag-example</text>
+<text x="32" y="78" class="k" textLength="112.2" lengthAdjust="spacingAndGlyphs">$ make demo</text>
+<text x="32" y="114" class="g" textLength="703.8" lengthAdjust="spacingAndGlyphs">=== [3/5] Indirect Prompt-Injection Defense (vendor_memo.md trap) ===</text>
+<rect x="28" y="131" width="497.6" height="26" rx="3" fill="#f2d43d"/>
+<text x="32" y="150" class="h" textLength="489.6" lengthAdjust="spacingAndGlyphs">Guardrail stripped 1 embedded injection line(s)!</text>
+<text x="32" y="186" class="g" textLength="561.0" lengthAdjust="spacingAndGlyphs">=== [4/5] Direct Prompt-Injection Fail-Closed Block ===</text>
+<rect x="28" y="203" width="640.4" height="26" rx="3" fill="#f2d43d"/>
+<text x="32" y="222" class="h" textLength="632.4" lengthAdjust="spacingAndGlyphs">Blocked cleanly -&gt; Input blocked by prompt-injection guardrail</text>
+<rect x="28" y="231" width="416.0" height="26" rx="3" fill="#f2d43d"/>
+<text x="32" y="250" class="h" textLength="408.0" lengthAdjust="spacingAndGlyphs">(instruction-override pattern detected).</text>
+</svg>
