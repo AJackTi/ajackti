@@ -55,7 +55,7 @@ Commits in 2026: Python 58, Go 46, Rust 13, TypeScript 8.
 
 ### What have you been doing lately?
 
-- **December 2026:** published eight RAG labs and the roadmap that connects them, released Rust templates for clean architecture, CRUD and Protobuf, and reworked the Go templates.
+- **December 2026:** published eight RAG labs and the roadmap that connects them, released Rust templates for clean architecture, CRUD and Protobuf, and moved the Go services onto patched toolchains.
 - **October to November 2026:** built the agent harness.
 - **August 2026:** went back through older Go services to add tests, CI and security fixes.
 

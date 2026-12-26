@@ -90,7 +90,7 @@
   "recent": [
     [
       "December 2026",
-      "published eight RAG labs and the roadmap that connects them, released Rust templates for clean architecture, CRUD and Protobuf, and reworked the Go templates."
+      "published eight RAG labs and the roadmap that connects them, released Rust templates for clean architecture, CRUD and Protobuf, and moved the Go services onto patched toolchains."
     ],
     [
       "October to November 2026",
