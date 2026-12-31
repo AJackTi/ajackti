@@ -6,7 +6,6 @@
 """
 import json
 import sys
-from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -20,8 +19,10 @@ OWNER = "https://github.com/AJackTi/"
 SANS = 'system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif'
 
 THEMES = {
-    "light": {"ink": "#1f2328", "soft": "#59636e", "mark": "#ffe45c", "marked": "#1c2430", "rule": "#d1d9e0"},
-    "dark": {"ink": "#f0f6fc", "soft": "#9198a1", "mark": "#f2d43d", "marked": "#14181f", "rule": "#3d444d"},
+    "light": {"ink": "#1f2328", "soft": "#59636e", "mark": "#ffe45c", "marked": "#1c2430", "rule": "#d1d9e0",
+              "private": "#2da44e", "public": "#8c959f"},
+    "dark": {"ink": "#f0f6fc", "soft": "#9198a1", "mark": "#f2d43d", "marked": "#14181f", "rule": "#3d444d",
+             "private": "#2ea043", "public": "#6e7681"},
 }
 
 
@@ -102,42 +103,52 @@ def stop(theme, n):
                f'<text x="46" y="67" text-anchor="middle" class="s" font-size="12">{kind}</text>')
 
 
-GREENS = {  # GitHub's own calendar colours
-    "light": ("#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"),
-    "dark": ("#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"),
-}
-LEVELS = ("NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE")
-MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+def counts(kind):
+    """Commits per language for each year, "public" or "private"."""
+    return ACTIVITY["commits"][kind]
 
 
-def calendar(theme):
-    """The last year, one square per day, laid out like the calendar on a GitHub profile."""
-    weeks = ACTIVITY["contributionCalendar"]["weeks"]
-    out, last_x = [], -99
-    for i, week in enumerate(weeks):
-        days = week["contributionDays"]
-        x = 34 + i * 15
-        first = date.fromisoformat(days[0]["date"])
-        # Label a month above the first week that starts in it.
-        if first.day <= (20 if i == 0 else 7) and x - last_x > 28 and i < len(weeks) - 2:
-            out.append(f'<text x="{x}" y="14" class="s" font-size="12">{MONTHS[first.month - 1]}</text>')
-            last_x = x
-        for day in days:
-            row = date.fromisoformat(day["date"]).isoweekday() % 7
-            fill = GREENS[theme][LEVELS.index(day["contributionLevel"])]
-            out.append(f'<rect x="{x}" y="{22 + row * 15}" width="12" height="12" rx="2" fill="{fill}"/>')
-    out += [f'<text x="0" y="{32 + row * 15}" class="s" font-size="12">{name}</text>'
-            for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri"))]
-    out.append('<text x="664" y="148" class="s" font-size="12">Less</text>')
-    out += [f'<rect x="{696 + i * 15}" y="138" width="12" height="12" rx="2" fill="{f}"/>' for i, f in enumerate(GREENS[theme])]
-    out.append('<text x="777" y="148" class="s" font-size="12">More</text>')
-    return svg(theme, 828, 154, headline(), "\n".join(out))
+def key(c, x, y):
+    """Which colour is public and which is private."""
+    return "".join(f'<rect x="{x + dx}" y="{y - 9}" width="10" height="10" rx="2" fill="{c[kind]}"/>'
+                   f'<text x="{x + dx + 15}" y="{y}" class="s" font-size="12">{kind.title()}</text>'
+                   for kind, dx in (("private", 0), ("public", 68)))
 
 
-def headline():
-    private = ACTIVITY["restrictedContributionsCount"]
-    total = ACTIVITY["contributionCalendar"]["totalContributions"]
-    return f"{total:,} contributions in the last year" + (", private work included" if private else "")
+def languages(theme):
+    """Commits per language over all years: the six largest."""
+    c = THEMES[theme]
+    names = set(counts("public")) | set(counts("private"))
+    top = sorted(((sum(counts("private").get(k, [])), sum(counts("public").get(k, [])), k) for k in names),
+                 key=lambda t: -(t[0] + t[1]))[:6]
+    peak = top[0][0] + top[0][1]
+    out = [frame(c, 410, 196), '<text x="16" y="28" class="b" font-size="14">Commits by language</text>', key(c, 270, 28)]
+    for i, (private, public, name) in enumerate(top):
+        y, wide = 46 + i * 24, 220 / peak
+        out.append(f'<text x="16" y="{y + 12}" font-size="13">{escape(name)}</text>'
+                   f'<rect x="108" y="{y + 2}" width="{private * wide:.1f}" height="12" fill="{c["private"]}"/>'
+                   f'<rect x="{108 + private * wide:.1f}" y="{y + 2}" width="{public * wide:.1f}" height="12" fill="{c["public"]}"/>'
+                   f'<text x="{116 + (private + public) * wide:.1f}" y="{y + 12}" class="s" font-size="13">{private + public:,}</text>')
+    title = "Commits by language: " + ", ".join(f"{k} {p + q:,} ({p:,} private)" for p, q, k in top)
+    return svg(theme, 410, 196, title, "\n".join(out))
+
+
+def years(theme):
+    """Commits per year over all languages."""
+    c = THEMES[theme]
+    totals = [[sum(v) for v in zip(*counts(kind).values())] for kind in ("private", "public")]
+    peak = max(map(sum, zip(*totals)))
+    out = [frame(c, 410, 196), '<text x="16" y="28" class="b" font-size="14">Commits by year</text>', key(c, 270, 28),
+           f'<path d="M16 168H394" stroke="{c["rule"]}"/>']
+    for j, (year, private, public) in enumerate(zip(ACTIVITY["years"], *totals)):
+        x, high = 35 + j * 38, 104 / peak
+        a, b = private * high, max(public * high, 1.5)
+        out.append(f'<rect x="{x - 11}" y="{168 - a:.1f}" width="22" height="{a:.1f}" fill="{c["private"]}"/>'
+                   f'<rect x="{x - 11}" y="{168 - a - b:.1f}" width="22" height="{b:.1f}" fill="{c["public"]}"/>'
+                   f'<text x="{x}" y="{163 - a - b:.1f}" class="s" font-size="12" text-anchor="middle">{private + public:,}</text>'
+                   f'<text x="{x}" y="185" class="s" font-size="12" text-anchor="middle">{year}</text>')
+    title = "Commits by year: " + ", ".join(f"{y} {p + q:,} ({p:,} private)" for y, p, q in zip(ACTIVITY["years"], *totals))
+    return svg(theme, 410, 196, title, "\n".join(out))
 
 
 def picture(name, alt, width):
@@ -155,7 +166,7 @@ def readme():
     # No spaces between stops, so that the line through them is unbroken.
     stops = "".join(link(repo, picture(f"stop-{n + 1}", f"{n + 1}. {name}: {kind}", 92))
                     for n, (repo, name, kind) in enumerate(STATIONS))
-    return f'''<!-- Generated by draw.py. Edit that file, then run: python3 draw.py -->
+    return f'''<!-- Generated by draw.py. Edit that file or activity.json, then run: python3 draw.py -->
 <p>
 {picture("banner", "AJackTi. " + TAGLINE, 400)}
 {picture("tools", "Tools: " + ", ".join(label for _, label in TOOLS), 400)}
@@ -177,16 +188,21 @@ I build backend services and share the parts others can reuse: tested templates 
 
 Start with the {link("rag-mastery-roadmap", "roadmap")}, in English and Vietnamese.
 
-### {headline()}
+### Activity
 
-{picture("calendar", headline(), 828)}
+<p>
+{picture("languages", "Commits by language, public and private", 410)}
+{picture("years", "Commits by year, public and private", 410)}
+</p>
+
+<sub>My commits in public and private repositories, forks excluded, by each repository's main language. Counted on {ACTIVITY["as_of"]}.</sub>
 '''
 
 
 def outputs():
     files = {"README.md": readme()}
     for theme in THEMES:
-        for name, draw in (("banner", banner), ("tools", tools), ("calendar", calendar)):
+        for name, draw in (("banner", banner), ("tools", tools), ("languages", languages), ("years", years)):
             files[f"assets/{name}-{theme}.svg"] = draw(theme)
         for repo, *rest in CARDS:
             files[f"assets/{repo}-{theme}.svg"] = card(theme, *rest)
