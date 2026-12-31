@@ -6,6 +6,7 @@
 """
 import json
 import sys
+from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -19,8 +20,8 @@ OWNER = "https://github.com/AJackTi/"
 SANS = 'system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif'
 
 THEMES = {
-    "light": {"ink": "#1f2328", "soft": "#59636e", "mark": "#ffe45c", "marked": "#1c2430", "rule": "#d1d9e0", "dot": "#59636e"},
-    "dark": {"ink": "#f0f6fc", "soft": "#9198a1", "mark": "#f2d43d", "marked": "#14181f", "rule": "#3d444d", "dot": "#9198a1"},
+    "light": {"ink": "#1f2328", "soft": "#59636e", "mark": "#ffe45c", "marked": "#1c2430", "rule": "#d1d9e0"},
+    "dark": {"ink": "#f0f6fc", "soft": "#9198a1", "mark": "#f2d43d", "marked": "#14181f", "rule": "#3d444d"},
 }
 
 
@@ -101,32 +102,42 @@ def stop(theme, n):
                f'<text x="46" y="67" text-anchor="middle" class="s" font-size="12">{kind}</text>')
 
 
-def languages(theme):
-    """Commits per language over all years: the five largest."""
-    c = THEMES[theme]
-    top = sorted(((sum(v), k) for k, v in ACTIVITY["commits"].items()), reverse=True)[:5]
-    out = [frame(c, 410, 172), '<text x="16" y="28" class="b" font-size="14">Commits by language</text>']
-    for i, (n, name) in enumerate(top):
-        y = 44 + i * 24
-        w = 220 * n / top[0][0]
-        out.append(f'<text x="16" y="{y + 12}" font-size="13">{escape(name)}</text>'
-                   f'<path d="M108 {y + 2}h{w - 4:.1f}a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-{w - 4:.1f}z" fill="{c["dot"]}"/>'
-                   f'<text x="{116 + w:.1f}" y="{y + 12}" class="s" font-size="13">{n}</text>')
-    return svg(theme, 410, 172, "Commits by language: " + ", ".join(f"{k} {n}" for n, k in top), "\n".join(out))
+GREENS = {  # GitHub's own calendar colours
+    "light": ("#eff2f5", "#aceebb", "#4ac26b", "#2da44e", "#116329"),
+    "dark": ("#151b23", "#033a16", "#196c2e", "#2ea043", "#56d364"),
+}
+LEVELS = ("NONE", "FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE")
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
-def years(theme):
-    """Commits per year over all languages."""
-    c = THEMES[theme]
-    totals = [sum(v) for v in zip(*ACTIVITY["commits"].values())]
-    out = [frame(c, 410, 172), '<text x="16" y="28" class="b" font-size="14">Commits by year</text>',
-           f'<path d="M16 144H394" stroke="{c["rule"]}"/>']
-    for j, (year, n) in enumerate(zip(ACTIVITY["years"], totals)):
-        x, h = 35 + j * 38, max(4, 84 * n / max(totals))
-        out.append(f'<path d="M{x - 11} 144V{140 - h + 4:.1f}a4 4 0 0 1 4 -4h14a4 4 0 0 1 4 4V144z" fill="{c["dot"]}"/>'
-                   f'<text x="{x}" y="{135 - h:.1f}" class="s" font-size="12" text-anchor="middle">{n}</text>'
-                   f'<text x="{x}" y="161" class="s" font-size="12" text-anchor="middle">{year}</text>')
-    return svg(theme, 410, 172, "Commits by year: " + ", ".join(f"{y} {n}" for y, n in zip(ACTIVITY["years"], totals)), "\n".join(out))
+def calendar(theme):
+    """The last year, one square per day, laid out like the calendar on a GitHub profile."""
+    weeks = ACTIVITY["contributionCalendar"]["weeks"]
+    out, last_x = [], -99
+    for i, week in enumerate(weeks):
+        days = week["contributionDays"]
+        x = 34 + i * 15
+        first = date.fromisoformat(days[0]["date"])
+        # Label a month above the first week that starts in it.
+        if first.day <= (20 if i == 0 else 7) and x - last_x > 28 and i < len(weeks) - 2:
+            out.append(f'<text x="{x}" y="14" class="s" font-size="12">{MONTHS[first.month - 1]}</text>')
+            last_x = x
+        for day in days:
+            row = date.fromisoformat(day["date"]).isoweekday() % 7
+            fill = GREENS[theme][LEVELS.index(day["contributionLevel"])]
+            out.append(f'<rect x="{x}" y="{22 + row * 15}" width="12" height="12" rx="2" fill="{fill}"/>')
+    out += [f'<text x="0" y="{32 + row * 15}" class="s" font-size="12">{name}</text>'
+            for row, name in ((1, "Mon"), (3, "Wed"), (5, "Fri"))]
+    out.append('<text x="664" y="148" class="s" font-size="12">Less</text>')
+    out += [f'<rect x="{696 + i * 15}" y="138" width="12" height="12" rx="2" fill="{f}"/>' for i, f in enumerate(GREENS[theme])]
+    out.append('<text x="777" y="148" class="s" font-size="12">More</text>')
+    return svg(theme, 828, 154, headline(), "\n".join(out))
+
+
+def headline():
+    private = ACTIVITY["restrictedContributionsCount"]
+    total = ACTIVITY["contributionCalendar"]["totalContributions"]
+    return f"{total:,} contributions in the last year" + (", private work included" if private else "")
 
 
 def picture(name, alt, width):
@@ -144,7 +155,7 @@ def readme():
     # No spaces between stops, so that the line through them is unbroken.
     stops = "".join(link(repo, picture(f"stop-{n + 1}", f"{n + 1}. {name}: {kind}", 92))
                     for n, (repo, name, kind) in enumerate(STATIONS))
-    return f'''<!-- Generated by draw.py. Edit that file or activity.json, then run: python3 draw.py -->
+    return f'''<!-- Generated by draw.py. Edit that file, then run: python3 draw.py -->
 <p>
 {picture("banner", "AJackTi. " + TAGLINE, 400)}
 {picture("tools", "Tools: " + ", ".join(label for _, label in TOOLS), 400)}
@@ -162,21 +173,16 @@ def readme():
 
 Start with the {link("rag-mastery-roadmap", "roadmap")}, in English and Vietnamese.
 
-### Activity
+### {headline()}
 
-<p>
-{picture("languages", "Commits by language", 410)}
-{picture("years", "Commits by year", 410)}
-</p>
-
-<sub>Commits in my public repositories, forks excluded, by each repository's main language. Counted on {ACTIVITY["as_of"]}.</sub>
+{picture("calendar", headline(), 828)}
 '''
 
 
 def outputs():
     files = {"README.md": readme()}
     for theme in THEMES:
-        for name, draw in (("banner", banner), ("tools", tools), ("languages", languages), ("years", years)):
+        for name, draw in (("banner", banner), ("tools", tools), ("calendar", calendar)):
             files[f"assets/{name}-{theme}.svg"] = draw(theme)
         for repo, *rest in CARDS:
             files[f"assets/{repo}-{theme}.svg"] = card(theme, *rest)
