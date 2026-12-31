@@ -161,6 +161,10 @@ def readme():
 {picture("tools", "Tools: " + ", ".join(label for _, label in TOOLS), 400)}
 </p>
 
+I build backend services and share the parts others can reuse: tested templates for Go and Rust, and RAG labs that run offline.
+
+<a href="https://www.linkedin.com/in/ajackti/">LinkedIn</a> · <a href="https://leetcode.com/AJackTi/">LeetCode</a>
+
 ### Projects
 
 <p>

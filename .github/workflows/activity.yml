@@ -29,11 +29,6 @@ jobs:
           gh api graphql -F query=@activity.graphql -f login="$GITHUB_REPOSITORY_OWNER" \
             --jq .data.user.contributionsCollection > activity.json
           jq '{total: .contributionCalendar.totalContributions, private: .restrictedContributionsCount}' activity.json
-      - name: Show the public profile
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api graphql -f login="$GITHUB_REPOSITORY_OWNER" -f query='query($login:String!){user(login:$login){name bio websiteUrl twitterUsername location company isHireable socialAccounts(first:9){nodes{provider url}} pinnedItems(first:6){nodes{... on Repository{name}}}}}'
       - run: python3 draw.py
       - name: Commit when something changed
         run: |
