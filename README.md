@@ -25,11 +25,11 @@ I build backend services and share the parts others can reuse: tested templates 
 
 Start with the <a href="https://github.com/AJackTi/rag-mastery-roadmap">roadmap</a>, in English and Vietnamese.
 
-### Activity
+### 13,959 commits, public and private
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg"><img src="./assets/languages-light.svg" alt="Commits by language" width="410"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/years-dark.svg"><img src="./assets/years-light.svg" alt="Commits by year" width="410"></picture>
 </p>
 
-<sub>My commits in public and private repositories, forks excluded, by each repository's main language. Counted on 31 December 2026.</sub>
+<sub>All commits in the repositories I own, by every author, forks excluded. Language is each repository's main one. Counted on 31 December 2026.</sub>

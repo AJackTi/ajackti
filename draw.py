@@ -169,14 +169,14 @@ I build backend services and share the parts others can reuse: tested templates 
 
 Start with the {link("rag-mastery-roadmap", "roadmap")}, in English and Vietnamese.
 
-### Activity
+### {sum(map(sum, ACTIVITY["commits"].values())):,} commits, public and private
 
 <p>
 {picture("languages", "Commits by language", 410)}
 {picture("years", "Commits by year", 410)}
 </p>
 
-<sub>My commits in public and private repositories, forks excluded, by each repository's main language. Counted on {ACTIVITY["as_of"]}.</sub>
+<sub>All commits in the repositories I own, by every author, forks excluded. Language is each repository's main one. Counted on {ACTIVITY["as_of"]}.</sub>
 '''
 
 
