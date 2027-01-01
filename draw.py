@@ -20,9 +20,9 @@ SANS = 'system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif'
 
 THEMES = {
     "light": {"ink": "#1f2328", "soft": "#59636e", "mark": "#ffe45c", "marked": "#1c2430", "rule": "#d1d9e0",
-              "private": "#2da44e", "public": "#8c959f"},
+              "bar": "#2da44e"},
     "dark": {"ink": "#f0f6fc", "soft": "#9198a1", "mark": "#f2d43d", "marked": "#14181f", "rule": "#3d444d",
-             "private": "#2ea043", "public": "#6e7681"},
+             "bar": "#2ea043"},
 }
 
 
@@ -103,51 +103,32 @@ def stop(theme, n):
                f'<text x="46" y="67" text-anchor="middle" class="s" font-size="12">{kind}</text>')
 
 
-def counts(kind):
-    """Commits per language for each year, "public" or "private"."""
-    return ACTIVITY["commits"][kind]
-
-
-def key(c, x, y):
-    """Which colour is public and which is private."""
-    return "".join(f'<rect x="{x + dx}" y="{y - 9}" width="10" height="10" rx="2" fill="{c[kind]}"/>'
-                   f'<text x="{x + dx + 15}" y="{y}" class="s" font-size="12">{kind.title()}</text>'
-                   for kind, dx in (("private", 0), ("public", 68)))
-
-
 def languages(theme):
     """Commits per language over all years: the six largest."""
     c = THEMES[theme]
-    names = set(counts("public")) | set(counts("private"))
-    top = sorted(((sum(counts("private").get(k, [])), sum(counts("public").get(k, [])), k) for k in names),
-                 key=lambda t: -(t[0] + t[1]))[:6]
-    peak = top[0][0] + top[0][1]
-    out = [frame(c, 410, 196), '<text x="16" y="28" class="b" font-size="14">Commits by language</text>', key(c, 270, 28)]
-    for i, (private, public, name) in enumerate(top):
-        y, wide = 46 + i * 24, 220 / peak
+    top = sorted(((sum(v), k) for k, v in ACTIVITY["commits"].items() if k != "Other"), reverse=True)[:6]
+    out = [frame(c, 410, 196), '<text x="16" y="28" class="b" font-size="14">Commits by language</text>']
+    for i, (n, name) in enumerate(top):
+        y, w = 46 + i * 24, max(8, 220 * n / top[0][0])
         out.append(f'<text x="16" y="{y + 12}" font-size="13">{escape(name)}</text>'
-                   f'<rect x="108" y="{y + 2}" width="{private * wide:.1f}" height="12" fill="{c["private"]}"/>'
-                   f'<rect x="{108 + private * wide:.1f}" y="{y + 2}" width="{public * wide:.1f}" height="12" fill="{c["public"]}"/>'
-                   f'<text x="{116 + (private + public) * wide:.1f}" y="{y + 12}" class="s" font-size="13">{private + public:,}</text>')
-    title = "Commits by language: " + ", ".join(f"{k} {p + q:,} ({p:,} private)" for p, q, k in top)
-    return svg(theme, 410, 196, title, "\n".join(out))
+                   f'<path d="M108 {y + 2}h{w - 4:.1f}a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-{w - 4:.1f}z" fill="{c["bar"]}"/>'
+                   f'<text x="{116 + w:.1f}" y="{y + 12}" class="s" font-size="13">{n:,}</text>')
+    return svg(theme, 410, 196, "Commits by language: " + ", ".join(f"{k} {n:,}" for n, k in top), "\n".join(out))
 
 
 def years(theme):
     """Commits per year over all languages."""
     c = THEMES[theme]
-    totals = [[sum(v) for v in zip(*counts(kind).values())] for kind in ("private", "public")]
-    peak = max(map(sum, zip(*totals)))
-    out = [frame(c, 410, 196), '<text x="16" y="28" class="b" font-size="14">Commits by year</text>', key(c, 270, 28),
+    totals = [sum(v) for v in zip(*ACTIVITY["commits"].values())]
+    out = [frame(c, 410, 196), '<text x="16" y="28" class="b" font-size="14">Commits by year</text>',
            f'<path d="M16 168H394" stroke="{c["rule"]}"/>']
-    for j, (year, private, public) in enumerate(zip(ACTIVITY["years"], *totals)):
-        x, high = 35 + j * 38, 104 / peak
-        a, b = private * high, max(public * high, 1.5)
-        out.append(f'<rect x="{x - 11}" y="{168 - a:.1f}" width="22" height="{a:.1f}" fill="{c["private"]}"/>'
-                   f'<rect x="{x - 11}" y="{168 - a - b:.1f}" width="22" height="{b:.1f}" fill="{c["public"]}"/>'
-                   f'<text x="{x}" y="{163 - a - b:.1f}" class="s" font-size="12" text-anchor="middle">{private + public:,}</text>'
+    for j, (year, n) in enumerate(zip(ACTIVITY["years"], totals)):
+        x, h = 35 + j * 38, max(2, 104 * n / max(totals))
+        r = min(4, h)
+        out.append(f'<path d="M{x - 11} 168V{168 - h + r:.1f}a{r:g} {r:g} 0 0 1 {r:g} -{r:g}h{22 - 2 * r:g}a{r:g} {r:g} 0 0 1 {r:g} {r:g}V168z" fill="{c["bar"]}"/>'
+                   f'<text x="{x}" y="{163 - h:.1f}" class="s" font-size="12" text-anchor="middle">{n:,}</text>'
                    f'<text x="{x}" y="185" class="s" font-size="12" text-anchor="middle">{year}</text>')
-    title = "Commits by year: " + ", ".join(f"{y} {p + q:,} ({p:,} private)" for y, p, q in zip(ACTIVITY["years"], *totals))
+    title = "Commits by year: " + ", ".join(f"{y} {n:,}" for y, n in zip(ACTIVITY["years"], totals))
     return svg(theme, 410, 196, title, "\n".join(out))
 
 
@@ -191,8 +172,8 @@ Start with the {link("rag-mastery-roadmap", "roadmap")}, in English and Vietname
 ### Activity
 
 <p>
-{picture("languages", "Commits by language, public and private", 410)}
-{picture("years", "Commits by year, public and private", 410)}
+{picture("languages", "Commits by language", 410)}
+{picture("years", "Commits by year", 410)}
 </p>
 
 <sub>My commits in public and private repositories, forks excluded, by each repository's main language. Counted on {ACTIVITY["as_of"]}.</sub>

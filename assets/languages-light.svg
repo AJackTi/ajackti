@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="410" height="196" viewBox="0 0 410 196" role="img" aria-labelledby="t">
-<title id="t">Commits by language: Python 2,694 (2,285 private), Go 2,231 (1,893 private), Swift 1,194 (1,194 private), TypeScript 763 (670 private), Kotlin 631 (631 private), JavaScript 397 (177 private)</title>
+<title id="t">Commits by language: Python 2,694, Go 2,231, Swift 1,194, TypeScript 763, Kotlin 631, JavaScript 397</title>
 <style>text{font-family:system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#1f2328} .b{font-weight:600} .s{fill:#59636e} .k{fill:#1c2430;font-weight:700}</style>
 <rect x=".5" y=".5" width="409" height="195" rx="6" fill="none" stroke="#d1d9e0"/>
 <text x="16" y="28" class="b" font-size="14">Commits by language</text>
-<rect x="270" y="19" width="10" height="10" rx="2" fill="#2da44e"/><text x="285" y="28" class="s" font-size="12">Private</text><rect x="338" y="19" width="10" height="10" rx="2" fill="#8c959f"/><text x="353" y="28" class="s" font-size="12">Public</text>
-<text x="16" y="58" font-size="13">Python</text><rect x="108" y="48" width="186.6" height="12" fill="#2da44e"/><rect x="294.6" y="48" width="33.4" height="12" fill="#8c959f"/><text x="336.0" y="58" class="s" font-size="13">2,694</text>
-<text x="16" y="82" font-size="13">Go</text><rect x="108" y="72" width="154.6" height="12" fill="#2da44e"/><rect x="262.6" y="72" width="27.6" height="12" fill="#8c959f"/><text x="298.2" y="82" class="s" font-size="13">2,231</text>
-<text x="16" y="106" font-size="13">Swift</text><rect x="108" y="96" width="97.5" height="12" fill="#2da44e"/><rect x="205.5" y="96" width="0.0" height="12" fill="#8c959f"/><text x="213.5" y="106" class="s" font-size="13">1,194</text>
-<text x="16" y="130" font-size="13">TypeScript</text><rect x="108" y="120" width="54.7" height="12" fill="#2da44e"/><rect x="162.7" y="120" width="7.6" height="12" fill="#8c959f"/><text x="178.3" y="130" class="s" font-size="13">763</text>
-<text x="16" y="154" font-size="13">Kotlin</text><rect x="108" y="144" width="51.5" height="12" fill="#2da44e"/><rect x="159.5" y="144" width="0.0" height="12" fill="#8c959f"/><text x="167.5" y="154" class="s" font-size="13">631</text>
-<text x="16" y="178" font-size="13">JavaScript</text><rect x="108" y="168" width="14.5" height="12" fill="#2da44e"/><rect x="122.5" y="168" width="18.0" height="12" fill="#8c959f"/><text x="148.4" y="178" class="s" font-size="13">397</text>
+<text x="16" y="58" font-size="13">Python</text><path d="M108 48h216.0a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-216.0z" fill="#2da44e"/><text x="336.0" y="58" class="s" font-size="13">2,694</text>
+<text x="16" y="82" font-size="13">Go</text><path d="M108 72h178.2a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-178.2z" fill="#2da44e"/><text x="298.2" y="82" class="s" font-size="13">2,231</text>
+<text x="16" y="106" font-size="13">Swift</text><path d="M108 96h93.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-93.5z" fill="#2da44e"/><text x="213.5" y="106" class="s" font-size="13">1,194</text>
+<text x="16" y="130" font-size="13">TypeScript</text><path d="M108 120h58.3a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-58.3z" fill="#2da44e"/><text x="178.3" y="130" class="s" font-size="13">763</text>
+<text x="16" y="154" font-size="13">Kotlin</text><path d="M108 144h47.5a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-47.5z" fill="#2da44e"/><text x="167.5" y="154" class="s" font-size="13">631</text>
+<text x="16" y="178" font-size="13">JavaScript</text><path d="M108 168h28.4a4 4 0 0 1 4 4v4a4 4 0 0 1 -4 4h-28.4z" fill="#2da44e"/><text x="148.4" y="178" class="s" font-size="13">397</text>
 </svg>

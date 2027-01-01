@@ -28,8 +28,8 @@ Start with the <a href="https://github.com/AJackTi/rag-mastery-roadmap">roadmap<
 ### Activity
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg"><img src="./assets/languages-light.svg" alt="Commits by language, public and private" width="410"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/years-dark.svg"><img src="./assets/years-light.svg" alt="Commits by year, public and private" width="410"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/languages-dark.svg"><img src="./assets/languages-light.svg" alt="Commits by language" width="410"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/years-dark.svg"><img src="./assets/years-light.svg" alt="Commits by year" width="410"></picture>
 </p>
 
 <sub>My commits in public and private repositories, forks excluded, by each repository's main language. Counted on 31 December 2026.</sub>
